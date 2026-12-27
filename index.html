@@ -43,7 +43,27 @@ a{color:#7db4ff}
 </div>
 
 <button class="wa" onclick="chatAdmin()">💬 Chat Admin AZH via WA</button>
+<button style="width:100%" onclick="bukaKreator()">🎬 Saya Kreator, Mau Kirim Tugas</button>
 
+<div id="formKreator" class="kartu" style="display:none">
+<h3>🎬 Kirim Tugas Kreator</h3>
+<input id="kNama" placeholder="Nama kreator">
+<input id="kWA" type="tel" placeholder="No WA kreator, contoh 6281234567890">
+<select id="kTugas" onchange="hitungKreator()" style="width:98%;padding:13px;border-radius:10px;margin:6px 0;font-size:16px">
+<option value="Like|300">👍 Like - Rp300 / orang</option>
+<option value="Simpan|500">💾 Simpan - Rp500 / orang</option>
+<option value="Nonton 60 Detik|500">▶️ Nonton 60 Detik - Rp500 / orang</option>
+<option value="Komentar Bebas|750">💬 Komentar Bebas - Rp750 / orang</option>
+<option value="Share|900">🔗 Share - Rp900 / orang</option>
+<option value="Follow|900">➕ Follow - Rp900 / orang</option>
+<option value="Follow Instan|999">⚡ Follow Instan - Rp999 / orang</option>
+<option value="Komentar Sesuai Permintaan|999">✍️ Komentar Sesuai Permintaan - Rp999 / orang</option>
+</select>
+<input id="kLink" placeholder="Link target, profil / video TikTok">
+<input id="kSlot" type="number" placeholder="Jumlah slot, contoh 100" oninput="hitungKreator()">
+<p style="font-size:18px">Total Bayar: <b class="harga">Rp<span id="kTotal">0</span></b></p>
+<button style="width:100%" onclick="kirimOrder()">Kirim Order ke Admin</button>
+</div>
 <h3>Daftar Tugas</h3>
 <div id="daftar"></div>
 
@@ -128,5 +148,25 @@ d.saldo=0;
 simpanSaya(d);mulai();
 alert("Withdraw berhasil diajukan! Dana diproses maksimal 1x24 jam.");
 }
-if(sesi&&dataSaya())mulai();
+function bukaKreator(){
+let f=document.getElementById("formKreator");
+f.style.display=f.style.display=="none"?"block":"none";
+hitungKreator();
+}
+function hitungKreator(){
+let harga=parseInt(document.getElementById("kTugas").value.split("|")[1]);
+let slot=parseInt(document.getElementById("kSlot").value)||0;
+document.getElementById("kTotal").innerText=(harga*slot).toLocaleString("id-ID");
+}
+function kirimOrder(){
+let nama=document.getElementById("kNama").value.trim();
+let wa=document.getElementById("kWA").value.trim();
+let pilihan=document.getElementById("kTugas").value.split("|");
+let link=document.getElementById("kLink").value.trim();
+let slot=parseInt(document.getElementById("kSlot").value)||0;
+if(!nama||!wa||!link||slot<1){alert("Isi semua dulu bro: nama, WA, link target, jumlah slot!");return;}
+let total=parseInt(pilihan[1])*slot;
+kirimWA("ORDER TUGAS KREATOR AZH\nNama: "+nama+"\nNo WA: "+wa+"\nTugas: "+pilihan[0]+"\nHarga: Rp"+parseInt(pilihan[1]).toLocaleString("id-ID")+" / orang\nSlot: "+slot+"\nLink target: "+link+"\nTotal bayar: Rp"+total.toLocaleString("id-ID")+"\nMohon info pembayaran admin 🙏");
+alert("Order terkirim ke WA admin! Admin akan konfirmasi pembayaran.");
+}if(sesi&&dataSaya())mulai();
 </script></body></html>
