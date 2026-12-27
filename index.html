@@ -62,6 +62,8 @@ a{color:#7db4ff}
 <input id="kLink" placeholder="Link target, profil / video TikTok">
 <input id="kSlot" type="number" placeholder="Jumlah slot, contoh 100" oninput="hitungKreator()">
 <p style="font-size:18px">Total Bayar: <b class="harga">Rp<span id="kTotal">0</span></b></p>
+  <img src="qris.png" onerror="this.style.display='none'" style="width:220px;display:block;margin:10px auto;border-radius:12px">
+<p style="text-align:center">Scan QRIS di atas, bayar <b>persis</b> sesuai Total Bayar (sudah termasuk kode unik), lalu kirim bukti ke WA admin.</p>
 <button style="width:100%" onclick="kirimOrder()">Kirim Order ke Admin</button>
 </div>
 <h3>Daftar Tugas</h3>
@@ -153,10 +155,11 @@ let f=document.getElementById("formKreator");
 f.style.display=f.style.display=="none"?"block":"none";
 hitungKreator();
 }
-function hitungKreator(){
+let kodeUnik=Math.floor(Math.random()*900)+100;function hitungKreator(){
+  function hitungKreator(){  
 let harga=parseInt(document.getElementById("kTugas").value.split("|")[1]);
 let slot=parseInt(document.getElementById("kSlot").value)||0;
-document.getElementById("kTotal").innerText=(harga*slot).toLocaleString("id-ID");
+document.getElementById("kTotal").innerText=(slot>0?harga*slot+kodeUnik:0).toLocaleString("id-ID");
 }
 function kirimOrder(){
 let nama=document.getElementById("kNama").value.trim();
@@ -165,7 +168,7 @@ let pilihan=document.getElementById("kTugas").value.split("|");
 let link=document.getElementById("kLink").value.trim();
 let slot=parseInt(document.getElementById("kSlot").value)||0;
 if(!nama||!wa||!link||slot<1){alert("Isi semua dulu bro: nama, WA, link target, jumlah slot!");return;}
-let total=parseInt(pilihan[1])*slot;
+let total=parseInt(pilihan[1])*slot+kodeUnik;
 kirimWA("ORDER TUGAS KREATOR AZH\nNama: "+nama+"\nNo WA: "+wa+"\nTugas: "+pilihan[0]+"\nHarga: Rp"+parseInt(pilihan[1]).toLocaleString("id-ID")+" / orang\nSlot: "+slot+"\nLink target: "+link+"\nTotal bayar: Rp"+total.toLocaleString("id-ID")+"\nMohon info pembayaran admin 🙏");
 alert("Order terkirim ke WA admin! Admin akan konfirmasi pembayaran.");
 }if(sesi&&dataSaya())mulai();
