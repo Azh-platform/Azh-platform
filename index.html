@@ -1,177 +1,121 @@
 <!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZH</title>
 <style>
-body{font-family:sans-serif;background:#050914;color:#fff;margin:0;padding:16px}
-.logo{text-align:center;color:#FFD700;font-size:36px;font-weight:bold}
-.sub{text-align:center;color:#9db8ff;font-size:12px;margin-bottom:16px}
-.kartu{background:linear-gradient(135deg,#0a2a6b,#111);border:2px solid #FFD700;border-radius:18px;padding:16px;margin-bottom:14px}
-.saldo{font-size:34px;font-weight:bold}
-button{background:linear-gradient(90deg,#FFD700,#ffaa00);border:none;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:4px 0}
-.wa{background:#25D366;color:#fff;width:100%}
-.merah{background:#ff3b30;color:#fff}
-.tugas{display:flex;justify-content:space-between;align-items:center;background:#0d1730;border:1px solid #2a4a8a;border-radius:16px;padding:14px;margin-bottom:10px}
-.harga{color:#FFD700;font-weight:bold}
-input{width:92%;padding:13px;border-radius:10px;border:2px solid #0a2a6b;margin:6px 0;font-size:16px}
-a{color:#7db4ff}
-.riwayat{font-size:13px;color:#cfe0ff}
-</style></head><body>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#040b1c url('latar.jpg') center/cover fixed no-repeat;color:#fff;padding-bottom:76px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 18px 0}
+.atas{width:40px;height:40px;border-radius:50%;border:1.5px solid #d4a017;object-fit:cover;margin-top:22px;box-shadow:0 0 12px rgba(212,160,23,.45)}
+.logo{width:200px;height:118px;object-fit:cover;object-position:center;-webkit-mask-image:radial-gradient(ellipse 72% 72% at center,#000 52%,transparent 76%);mask-image:radial-gradient(ellipse 72% 72% at center,#000 52%,transparent 76%)}
+.kartu{margin:0 18px 12px;background:linear-gradient(135deg,rgba(16,41,79,.88),rgba(7,20,43,.88));border:1.5px solid #d4a017;border-radius:16px;padding:11px 14px;box-shadow:0 0 18px rgba(212,160,23,.35);position:relative;overflow:hidden;backdrop-filter:blur(4px)}
+.label{display:inline-block;background:rgba(13,33,68,.9);border:1px solid #2a4a80;padding:4px 10px;border-radius:20px;font-weight:bold;font-size:12.5px}
+.kartu h2{font-size:32px;margin:5px 0 2px}
+.kartu p{color:#9db2d5;max-width:46%;font-size:12px}
+.koin{position:absolute;right:8px;top:20px;width:90px;height:74px;object-fit:cover;object-position:center;-webkit-mask-image:radial-gradient(ellipse 70% 70% at center,#000 50%,transparent 74%);mask-image:radial-gradient(ellipse 70% 70% at center,#000 50%,transparent 74%)}
+.tarik{position:absolute;right:14px;bottom:46px;background:linear-gradient(#ffe98a,#e0aa1e);border:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer}
+.info{display:flex;justify-content:space-between;border-top:1px solid #2a4a80;margin-top:10px;padding-top:8px;font-size:11px}
+.info small{color:#9db2d5;display:block}
+.judul{display:flex;justify-content:space-between;align-items:center;margin:2px 18px 9px;text-shadow:0 2px 8px #000}
+.judul h3{font-size:20px}
+.riwayat{background:rgba(10,24,48,.85);border:1.5px solid #d4a017;color:#f5c542;padding:7px 13px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
+.tugas{margin:0 18px 9px;background:linear-gradient(135deg,rgba(13,33,68,.88),rgba(7,20,43,.88));border:1.5px solid #35507e;border-radius:15px;padding:9px 11px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(4px)}
+.ikon{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid #d4a017;object-fit:cover;box-shadow:0 0 12px rgba(212,160,23,.45)}
+.tugas .isi{flex:1}
+.tugas b{font-size:15.5px}
+.tugas p{color:#9db2d5;font-size:11.5px;margin:2px 0 5px}
+.harga{display:inline-block;border:1px solid #d4a017;color:#f5c542;padding:2px 10px;border-radius:16px;font-weight:bold;background:rgba(10,24,48,.9);font-size:13px}
+.ambil{background:linear-gradient(#ffe98a,#e0aa1e);border:none;padding:9px 8px;border-radius:11px;font-weight:bold;font-size:12px;cursor:pointer;white-space:nowrap}
+form{margin:0 18px;background:rgba(10,24,48,.9);border:1.5px solid #d4a017;border-radius:18px;padding:16px}
+select,input{width:100%;padding:13px;margin-bottom:12px;border-radius:11px;border:1px solid #35507e;background:#040b1c;color:#fff}
+form .tarik{position:static;width:100%;padding:12px;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,15,34,.94);border-top:1.5px solid #d4a017;display:flex;justify-content:space-around;align-items:flex-end;padding:7px 0 10px}
+nav button{background:none;border:none;color:#c7d4ee;font-size:11px;cursor:pointer}
+nav .aktif{color:#f5c542}
+nav .tengah{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4a80,#07142b);border:2.5px solid #f5c542;color:#f5c542;font-size:26px;margin-top:-26px;box-shadow:0 0 18px rgba(245,197,66,.65)}
+.navikon{width:32px;height:32px;object-fit:cover;display:block;margin:0 auto 1px;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 74%);mask-image:radial-gradient(circle,#000 58%,transparent 74%)}
+.sembunyi{display:none}
+</style>
+</head>
+<body>
 
-<div class="logo">★ AZH ★</div>
-<div class="sub">Kerjakan Tugas • Kumpulkan Saldo • Tarik Rp10.000</div>
+<header>
+  <img class="atas" src="lonceng.jpg">
+  <img class="logo" src="logo.jpg">
+  <img class="atas" src="profil.jpg">
+</header>
 
-<!-- LOGIN / DAFTAR -->
-<div id="layarAuth" class="kartu">
-<h3 id="judulAuth">Login Viewer</h3>
-<input id="nama" placeholder="Nama kamu (khusus daftar)" style="display:none">
-<input id="wa" type="tel" placeholder="No WA, contoh 6281234567890">
-<input id="sandi" type="password" placeholder="Kata sandi (min. 4 huruf)">
-<button style="width:100%" id="btnAuth" onclick="prosesAuth()">MASUK</button>
-<p style="text-align:center"><a href="#" onclick="gantiMode();return false" id="linkMode">Belum punya akun? Daftar di sini</a></p>
-</div>
-
-<!-- APLIKASI -->
-<div id="app" style="display:none">
 <div class="kartu">
-<div>Halo, <b id="namaUser"></b> (<span id="waUser"></span>)</div>
-<div style="margin-top:10px">Saldo Viewer</div>
-<div class="saldo">Rp<span id="saldo">0</span></div>
-<p style="font-size:13px">Min. tarik Rp10.000 • Proses 1x24 jam</p>
-<button onclick="tarik()">Withdraw</button>
-<button class="merah" onclick="logout()">Logout</button>
+  <span class="label">⭐ Saldo Viewer</span>
+  <img class="koin" src="koin.jpg">
+  <h2 id="saldo">Rp0</h2>
+  <p>Saldo dapat ditarik ke e-wallet / bank</p>
+  <button class="tarik" onclick="alert('Minimal tarik Rp10.000')">Tarik Saldo 👛</button>
+  <div class="info">
+    <div><small>👛 Min. Tarik</small><b>Rp10.000</b></div>
+    <div><small>🕐 Proses</small><b>1 x 24 Jam</b></div>
+    <div><small>🛡️ Aman &amp;</small><b>Terpercaya</b></div>
+  </div>
 </div>
 
-<button class="wa" onclick="chatAdmin()">💬 Chat Admin AZH via WA</button>
-<button style="width:100%" onclick="bukaKreator()">🎬 Saya Kreator, Mau Kirim Tugas</button>
+<section id="halPekerja">
+  <div class="judul"><h3>Daftar Tugas</h3>
+  <button class="riwayat" onclick="alert('Riwayat segera hadir')">🕐 Riwayat &gt;</button></div>
+  <div id="daftar"></div>
+</section>
 
-<div id="formKreator" class="kartu" style="display:none">
-<h3>🎬 Kirim Tugas Kreator</h3>
-<input id="kNama" placeholder="Nama kreator">
-<input id="kWA" type="tel" placeholder="No WA kreator, contoh 6281234567890">
-  <select id="kPlatform" style="width:98%;padding:13px;border-radius:10px;margin:6px 0"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>X</option><option>Shopee</option></select>
-<select id="kTugas" onchange="hitungKreator()" style="width:98%;padding:13px;border-radius:10px;margin:6px 0;font-size:16px">
-<option value="Like|300">👍 Like - Rp300 / orang</option>
-<option value="Simpan|500">💾 Simpan - Rp500 / orang</option>
-<option value="Nonton 60 Detik|500">▶️ Nonton 60 Detik - Rp500 / orang</option>
-<option value="Komentar Bebas|750">💬 Komentar Bebas - Rp750 / orang</option>
-<option value="Share|900">🔗 Share - Rp900 / orang</option>
-<option value="Follow|900">➕ Follow - Rp900 / orang</option>
-<option value="Follow Instan|999">⚡ Follow Instan - Rp999 / orang</option>
-<option value="Komentar Sesuai Permintaan|999">✍️ Komentar Sesuai Permintaan - Rp999 / orang</option>
-</select>
-<input id="kLink" placeholder="Link target, (profil / postingan)">
-<input id="kSlot" type="number" placeholder="Jumlah slot, contoh 100" oninput="hitungKreator()">
-<p style="font-size:18px">Total Bayar: <b class="harga">Rp<span id="kTotal">0</span></b></p>
-  <img src="qris.png" onerror="this.style.display='none'" style="width:220px;display:block;margin:10px auto;border-radius:12px">
-<p style="text-align:center">Scan QRIS di atas, bayar <b>persis</b> sesuai Total Bayar (sudah termasuk kode unik), lalu kirim bukti ke WA admin.</p>
-<button style="width:100%" onclick="kirimOrder()">Kirim Order ke Admin</button>
-</div>
-<h3>Daftar Tugas</h3>
-<div id="daftar"></div>
+<section id="halKreator" class="sembunyi">
+  <div class="judul"><h3>Buat Order</h3></div>
+  <form onsubmit="buatOrder(event)">
+    <select id="platform"><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>YouTube</option></select>
+    <select id="jenis" onchange="hitung()">
+      <option value="300">Like (Rp300)</option>
+      <option value="750">Komentar (Rp750)</option>
+      <option value="900">Share (Rp900)</option>
+      <option value="900">Follow (Rp900)</option>
+    </select>
+    <input id="link" placeholder="Link target (profil / postingan)" required>
+    <input id="slot" type="number" min="1" value="10" oninput="hitung()">
+    <p style="margin-bottom:12px">Total: <b style="color:#f5c542" id="total">Rp3.000</b></p>
+    <button class="tarik">Buat Order</button>
+  </form>
+</section>
 
-<h3>Riwayat Tugas Saya</h3>
-<div class="kartu riwayat" id="riwayat">Belum ada tugas diambil</div>
-</div>
+<nav>
+  <button class="aktif" onclick="tampil('pekerja',this)"><img class="navikon" src="rumah.jpg">Beranda</button>
+  <button onclick="tampil('pekerja',this)"><img class="navikon" src="papan.jpg">Tugas</button>
+  <button class="tengah" onclick="tampil('kreator',this)">★</button>
+  <button onclick="alert('Dompet segera hadir')"><img class="navikon" src="dompet.jpg">Dompet</button>
+  <button onclick="alert('Profil segera hadir')"><img class="navikon" src="profil.jpg">Profil</button>
+</nav>
 
 <script>
-const WA_ADMIN="628568633269";
-
-// GANTI link target di sini sesuai akun keluarga / kreator
+let saldo=0;
 const tugas=[
-{nama:"👍 Like",ket:"Suka postingan target",bayar:120,slot:20,link:"https://www.tiktok.com/"},
-{nama:"💾 Simpan",ket:"Simpan postingan target",bayar:200,slot:20,link:"https://www.tiktok.com/"},
-{nama:"▶️ Nonton 60 Detik",ket:"Tonton sampai selesai",bayar:200,slot:20,link:"https://www.tiktok.com/"},
-{nama:"💬 Komentar Bebas",ket:"Komentar sopan sesuai topik",bayar:300,slot:20,link:"https://www.tiktok.com/"},
-{nama:"🔗 Share",ket:"Bagikan postingan target",bayar:360,slot:20,link:"https://www.tiktok.com/"},
-{nama:"➕ Follow",ket:"Ikuti akun target",bayar:360,slot:20,link:"https://www.tiktok.com/"},
-{nama:"⚡ Follow Instan",ket:"Follow, jangan unfollow",bayar:400,slot:20,link:"https://www.tiktok.com/"},
-{nama:"✍️ Komentar Sesuai Permintaan",ket:"Tulis komentar dari kreator",bayar:400,slot:20,link:"https://www.tiktok.com/"}
+ {ikon:'like.jpg',nama:'Like',desc:'Suka postingan / video',harga:120},
+ {ikon:'komentar.jpg',nama:'Komentar',desc:'Tulis komentar sesuai instruksi',harga:300},
+ {ikon:'share.jpg',nama:'Share',desc:'Bagikan ke media sosial',harga:360},
+ {ikon:'follow.jpg',nama:'Follow',desc:'Ikuti akun target',harga:360}
 ];
-
-let modeDaftar=false;
-let sesi=localStorage.getItem("sesiAZH")||"";
-const $=id=>document.getElementById(id);
-const users=()=>JSON.parse(localStorage.getItem("usersAZH")||"{}");
-const simpanUsers=u=>localStorage.setItem("usersAZH",JSON.stringify(u));
-
-function gantiMode(){
-modeDaftar=!modeDaftar;
-$("judulAuth").innerText=modeDaftar?"Daftar Viewer Baru":"Login Viewer";
-$("nama").style.display=modeDaftar?"block":"none";
-$("btnAuth").innerText=modeDaftar?"DAFTAR & MASUK":"MASUK";
-$("linkMode").innerText=modeDaftar?"Sudah punya akun? Login di sini":"Belum punya akun? Daftar di sini";
-}
-function prosesAuth(){
-let wa=$("wa").value.trim(),sandi=$("sandi").value,nama=$("nama").value.trim();
-if(!wa||sandi.length<4){alert("Isi No WA dan sandi minimal 4 huruf bro!");return;}
-let u=users();
-if(modeDaftar){
-if(!nama){alert("Isi nama dulu bro!");return;}
-if(u[wa]){alert("No WA sudah terdaftar, tinggal login!");gantiMode();return;}
-u[wa]={nama,sandi,saldo:0,riwayat:[]};simpanUsers(u);
-}else{
-if(!u[wa]){alert("No WA belum terdaftar, daftar dulu ya!");gantiMode();return;}
-if(u[wa].sandi!==sandi){alert("Sandi salah bro!");return;}
-}
-sesi=wa;localStorage.setItem("sesiAZH",wa);mulai();
-}
-function logout(){localStorage.removeItem("sesiAZH");location.reload();}
-function dataSaya(){return users()[sesi];}
-function simpanSaya(d){let u=users();u[sesi]=d;simpanUsers(u);}
-
-function mulai(){
-let d=dataSaya();if(!d)return;
-$("layarAuth").style.display="none";$("app").style.display="block";
-$("namaUser").innerText=d.nama;$("waUser").innerText=sesi;
-$("saldo").innerText=d.saldo.toLocaleString("id-ID");
-$("daftar").innerHTML=tugas.map((t,i)=>
-`<div class="tugas"><div><b>${t.nama}</b><br><small>${t.ket}</small><br><span class="harga">Rp${t.bayar}</span> <small>• Slot ${t.slot}</small><br><a href="${t.link}" target="_blank">Buka target tugas</a></div><button onclick="ambil(${i})">Ambil & Kirim Bukti</button></div>`).join("");
-$("riwayat").innerHTML=d.riwayat.length?d.riwayat.join("<br>"):"Belum ada tugas diambil";
-}
-function kirimWA(pesan){window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(pesan),"_blank");}
-function chatAdmin(){let d=dataSaya();kirimWA("Halo Admin AZH, saya "+d.nama+" ("+sesi+") mau tanya soal tugas.");}
-function ambil(i){
-let t=tugas[i];
-let bukti=prompt(t.nama+" Rp"+t.bayar+"\n1. Buka target tugas\n2. Kerjakan\n3. Tempel nama akun / link bukti kamu di sini:");
-if(!bukti)return;
-let d=dataSaya();
-d.riwayat.unshift("⏳ "+t.nama+" Rp"+t.bayar+" - Menunggu verifikasi - "+bukti);
-simpanSaya(d);mulai();
-kirimWA("BUKTI TUGAS AZH\nNama: "+d.nama+"\nNo WA: "+sesi+"\nTugas: "+t.nama+"\nBayaran: Rp"+t.bayar+"\nBukti: "+bukti+"\nMohon diverifikasi admin 🙏");
-alert("Bukti terkirim ke WA admin! Saldo masuk setelah diverifikasi.");
-}
-function tarik(){
-let d=dataSaya();
-if(d.saldo<10000){alert("Saldo belum cukup bro, minimal Rp10.000. Saldo kamu Rp"+d.saldo.toLocaleString("id-ID"));return;}
-let tujuan=prompt("Withdraw Rp"+d.saldo.toLocaleString("id-ID")+"\nIsi e-wallet / bank + nomor tujuan:");
-if(!tujuan)return;
-d.riwayat.unshift("💸 Withdraw Rp"+d.saldo.toLocaleString("id-ID")+" ke "+tujuan+" - Sedang diproses");
-d.saldo=0;
-simpanSaya(d);mulai();
-alert("Withdraw berhasil diajukan! Dana diproses maksimal 1x24 jam.");
-}
-function bukaKreator(){
-let f=document.getElementById("formKreator");
-f.style.display=f.style.display=="none"?"block":"none";
-hitungKreator();
-}
-let kodeUnik=Math.floor(Math.random()*99)+1;
-  function hitungKreator(){  
-let harga=parseInt(document.getElementById("kTugas").value.split("|")[1]);
-let slot=parseInt(document.getElementById("kSlot").value)||0;
-document.getElementById("kTotal").innerText=(slot>0?harga*slot+kodeUnik:0).toLocaleString("id-ID");
-}
-function kirimOrder(){
-let nama=document.getElementById("kNama").value.trim();
-let wa=document.getElementById("kWA").value.trim();
-let platform=document.getElementById("kPlatform").value;
-let pilihan=document.getElementById("kTugas").value.split("|");
-let link=document.getElementById("kLink").value.trim();
-let slot=parseInt(document.getElementById("kSlot").value)||0;
-if(!nama||!wa||!link||slot<1){alert("Isi semua dulu bro: nama, WA, link target, jumlah slot!");return;}
-let total=parseInt(pilihan[1])*slot+kodeUnik;
-kirimWA("ORDER TUGAS KREATOR AZH\nNama: "+nama+"\nNo WA: "+wa+"\nPlatform: "+platform+"\nTugas: "+pilihan[0]+"\nHarga: Rp"+parseInt(pilihan[1]).toLocaleString("id-ID")+" / orang\nSlot: "+slot+"\nLink target: "+link+"\nTotal bayar: Rp"+total.toLocaleString("id-ID")+"\nMohon info pembayaran admin 🙏");
-alert("Order terkirim ke WA admin! Admin akan konfirmasi pembayaran.");
-}if(sesi&&dataSaya())mulai();
-</script></body></html>
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+document.getElementById('daftar').innerHTML=tugas.map((t,i)=>`
+ <div class="tugas"><img class="ikon" src="${t.ikon}">
+ <div class="isi"><b>${t.nama}</b><p>${t.desc}</p>
+ <span class="harga">⭐ ${rp(t.harga)}</span></div>
+ <button class="ambil" onclick="ambil(${i})">Ambil Tugas &gt;</button></div>`).join('');
+function ambil(i){saldo+=tugas[i].harga;
+ document.getElementById('saldo').textContent=rp(saldo);
+ alert('Tugas '+tugas[i].nama+' selesai, +'+rp(tugas[i].harga));}
+function hitung(){document.getElementById('total').textContent=
+ rp(document.getElementById('jenis').value*document.getElementById('slot').value);}
+function buatOrder(e){e.preventDefault();alert('Order berhasil dibuat');}
+function tampil(hal,btn){
+ document.getElementById('halPekerja').classList.toggle('sembunyi',hal!=='pekerja');
+ document.getElementById('halKreator').classList.toggle('sembunyi',hal!=='kreator');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif'));
+ btn.classList.add('aktif');}
+</script>
+</body>
+</html>
