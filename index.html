@@ -3,24 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project 026</title>
+<title>AZH - Jasa Views</title>
 <style>
-body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:60px 20px}
-.kecil{letter-spacing:4px;color:#aaa;font-size:13px}
-h1{font-size:52px;margin:20px 0 10px}
-.emas{color:#d4af37}
-p{color:#ccc;line-height:1.6}
-.kotak{border:1px solid #333;border-radius:16px;padding:20px;margin:30px auto;max-width:420px}
-button{background:#d4af37;color:#000;border:0;padding:14px 28px;border-radius:999px;font-weight:bold;font-size:16px}
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#0b0f14;color:#fff;padding:24px 18px 110px}
+.logo{font-size:42px;font-weight:900;letter-spacing:4px}
+.logo span{color:#25D366}
+.sub{color:#9fb0c0;line-height:1.5}
+.tabs{display:flex;gap:10px;margin:24px 0}
+.tabs button{flex:1;padding:14px;border:0;border-radius:14px;font-weight:bold;font-size:16px;background:#1a2430;color:#fff}
+.tabs button.aktif{background:#25D366;color:#062b16}
+.kartu{background:#141e29;border:1px solid #243447;border-radius:18px;padding:18px;margin:14px 0}
+.kartu h3{margin:0 0 8px}
+.kecil{color:#9fb0c0;font-size:14px;line-height:1.5}
+.harga{color:#25D366;font-weight:bold;font-size:18px}
+.aksi{width:100%;padding:14px;border:0;border-radius:14px;background:#25D366;color:#062b16;font-weight:bold;font-size:16px;margin-top:12px}
+.saldo{font-size:34px;font-weight:900}
+.sembunyi{display:none}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #243447;background:#0b0f14;color:#fff;margin:8px 0;font-size:16px}
 </style>
 </head>
 <body>
-<div class="kecil">PROJECT 026</div>
-<h1>Name platform<span class="emas">(*** )</span></h1>
-<p>Belum buat semua orang.<br>Awal Januari kita buka.</p>
-<div class="kotak">
-<p>Yang mau ikut ber-kontribusi<br>bisa hubungi penyedia layanan platform.</p>
-<button>Segera Hadir</button>
-</div><a href="https://wa.me/628568633269?text=Halo%20Admin%20AZH%2C%20saya%20mau%20ikut%20kontribusi%20di%20Project%20026" target="_blank" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#25D366;color:#fff;padding:14px 28px;border-radius:999px;font-weight:bold;text-decoration:none;font-family:sans-serif;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.3)">Hubungi Admin AZH</a>
+<div class="logo">AZH<span>.</span></div>
+<p class="sub">Platform jasa views. Kreator pasang order, viewer kerjakan tugas dan dapat bayaran.</p>
+
+<div class="tabs">
+<button id="btnViewer" class="aktif" onclick="tampil('viewer')">Saya Viewer</button>
+<button id="btnKreator" onclick="tampil('kreator')">Saya Kreator</button>
+</div>
+
+<div id="viewer">
+<div class="kartu">
+<div class="kecil">Saldo kamu</div>
+<div class="saldo">Rp0</div>
+<div class="kecil">Bisa ditarik mulai Rp10.000</div>
+<button class="aksi" onclick="alert('Fitur tarik saldo segera dibuka')">Tarik Saldo</button>
+</div>
+<h2>Tugas Tersedia</h2>
+<div class="kartu"><h3>Nonton video 60 detik</h3><div class="kecil">Tonton sampai selesai, jangan di-skip.</div><p class="harga">+Rp500</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
+<div class="kartu"><h3>Like + Komentar</h3><div class="kecil">Like dan komentar sesuai instruksi kreator.</div><p class="harga">+Rp750</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
+<div class="kartu"><h3>Follow akun</h3><div class="kecil">Follow dan jangan unfollow minimal 30 hari.</div><p class="harga">+Rp1.000</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
+</div>
+
+<div id="kreator" class="sembunyi">
+<h2>Buat Order Views</h2>
+<div class="kartu">
+<label class="kecil">Link video / postingan</label>
+<input placeholder="Tempel link di sini">
+<label class="kecil">Jenis tugas</label>
+<select><option>Nonton video</option><option>Like + Komentar</option><option>Follow akun</option><option>Share + Simpan</option></select>
+<label class="kecil">Jumlah viewer</label>
+<select><option>50 viewer</option><option>100 viewer</option><option>500 viewer</option><option>1.000 viewer</option></select>
+<button class="aksi" onclick="window.open('https://wa.me/628568633269?text=Halo%20Admin%20AZH%2C%20saya%20mau%20buat%20order%20views')">Order via Admin AZH</button>
+<div class="kecil">Harga dan pembayaran dikonfirmasi admin lewat WhatsApp.</div>
+</div>
+</div>
+
+<a href="https://wa.me/628568633269?text=Halo%20Admin%20AZH%2C%20saya%20mau%20tanya%20soal%20AZH" target="_blank" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25D366;color:#062b16;padding:12px 24px;border-radius:999px;font-weight:bold;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.3)">Hubungi Admin AZH</a>
+
+<script>
+function tampil(x){
+document.getElementById('viewer').classList.toggle('sembunyi',x!=='viewer');
+document.getElementById('kreator').classList.toggle('sembunyi',x!=='kreator');
+document.getElementById('btnViewer').classList.toggle('aktif',x==='viewer');
+document.getElementById('btnKreator').classList.toggle('aktif',x==='kreator');
+}
+</script>
 </body>
 </html>
