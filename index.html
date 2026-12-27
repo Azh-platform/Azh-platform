@@ -155,7 +155,7 @@ let f=document.getElementById("formKreator");
 f.style.display=f.style.display=="none"?"block":"none";
 hitungKreator();
 }
-let kodeUnik=Math.floor(Math.random()*900)+100;
+let kodeUnik=Math.floor(Math.random()*99)+1;
   function hitungKreator(){  
 let harga=parseInt(document.getElementById("kTugas").value.split("|")[1]);
 let slot=parseInt(document.getElementById("kSlot").value)||0;
