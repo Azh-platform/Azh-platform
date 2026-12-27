@@ -165,12 +165,13 @@ document.getElementById("kTotal").innerText=(slot>0?harga*slot+kodeUnik:0).toLoc
 function kirimOrder(){
 let nama=document.getElementById("kNama").value.trim();
 let wa=document.getElementById("kWA").value.trim();
+let platform=document.getElementById("kPlatform").value;
 let pilihan=document.getElementById("kTugas").value.split("|");
 let link=document.getElementById("kLink").value.trim();
 let slot=parseInt(document.getElementById("kSlot").value)||0;
 if(!nama||!wa||!link||slot<1){alert("Isi semua dulu bro: nama, WA, link target, jumlah slot!");return;}
 let total=parseInt(pilihan[1])*slot+kodeUnik;
-kirimWA("ORDER TUGAS KREATOR AZH\nNama: "+nama+"\nNo WA: "+wa+"\nTugas: "+pilihan[0]+"\nHarga: Rp"+parseInt(pilihan[1]).toLocaleString("id-ID")+" / orang\nSlot: "+slot+"\nLink target: "+link+"\nTotal bayar: Rp"+total.toLocaleString("id-ID")+"\nMohon info pembayaran admin 🙏");
+kirimWA("ORDER TUGAS KREATOR AZH\nNama: "+nama+"\nNo WA: "+wa+"\nPlatform: "+platform+"\nTugas: "+pilihan[0]+"\nHarga: Rp"+parseInt(pilihan[1]).toLocaleString("id-ID")+" / orang\nSlot: "+slot+"\nLink target: "+link+"\nTotal bayar: Rp"+total.toLocaleString("id-ID")+"\nMohon info pembayaran admin 🙏");
 alert("Order terkirim ke WA admin! Admin akan konfirmasi pembayaran.");
 }if(sesi&&dataSaya())mulai();
 </script></body></html>
