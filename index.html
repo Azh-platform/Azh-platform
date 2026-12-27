@@ -1,73 +1,132 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZH - Jasa Views</title>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZH</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0b0f14;color:#fff;padding:24px 18px 110px}
-.logo{font-size:42px;font-weight:900;letter-spacing:4px}
-.logo span{color:#25D366}
-.sub{color:#9fb0c0;line-height:1.5}
-.tabs{display:flex;gap:10px;margin:24px 0}
-.tabs button{flex:1;padding:14px;border:0;border-radius:14px;font-weight:bold;font-size:16px;background:#1a2430;color:#fff}
-.tabs button.aktif{background:#25D366;color:#062b16}
-.kartu{background:#141e29;border:1px solid #243447;border-radius:18px;padding:18px;margin:14px 0}
-.kartu h3{margin:0 0 8px}
-.kecil{color:#9fb0c0;font-size:14px;line-height:1.5}
-.harga{color:#25D366;font-weight:bold;font-size:18px}
-.aksi{width:100%;padding:14px;border:0;border-radius:14px;background:#25D366;color:#062b16;font-weight:bold;font-size:16px;margin-top:12px}
-.saldo{font-size:34px;font-weight:900}
-.sembunyi{display:none}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #243447;background:#0b0f14;color:#fff;margin:8px 0;font-size:16px}
-</style>
-</head>
-<body>
-<div class="logo">AZH<span>.</span></div>
-<p class="sub">Platform jasa views. Kreator pasang order, viewer kerjakan tugas dan dapat bayaran.</p>
+body{font-family:sans-serif;background:#050914;color:#fff;margin:0;padding:16px}
+.logo{text-align:center;color:#FFD700;font-size:36px;font-weight:bold}
+.sub{text-align:center;color:#9db8ff;font-size:12px;margin-bottom:16px}
+.kartu{background:linear-gradient(135deg,#0a2a6b,#111);border:2px solid #FFD700;border-radius:18px;padding:16px;margin-bottom:14px}
+.saldo{font-size:34px;font-weight:bold}
+button{background:linear-gradient(90deg,#FFD700,#ffaa00);border:none;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:4px 0}
+.wa{background:#25D366;color:#fff;width:100%}
+.merah{background:#ff3b30;color:#fff}
+.tugas{display:flex;justify-content:space-between;align-items:center;background:#0d1730;border:1px solid #2a4a8a;border-radius:16px;padding:14px;margin-bottom:10px}
+.harga{color:#FFD700;font-weight:bold}
+input{width:92%;padding:13px;border-radius:10px;border:2px solid #0a2a6b;margin:6px 0;font-size:16px}
+a{color:#7db4ff}
+.riwayat{font-size:13px;color:#cfe0ff}
+</style></head><body>
 
-<div class="tabs">
-<button id="btnViewer" class="aktif" onclick="tampil('viewer')">Saya Viewer</button>
-<button id="btnKreator" onclick="tampil('kreator')">Saya Kreator</button>
+<div class="logo">★ AZH ★</div>
+<div class="sub">Kerjakan Tugas • Kumpulkan Saldo • Tarik Rp10.000</div>
+
+<!-- LOGIN / DAFTAR -->
+<div id="layarAuth" class="kartu">
+<h3 id="judulAuth">Login Viewer</h3>
+<input id="nama" placeholder="Nama kamu (khusus daftar)" style="display:none">
+<input id="wa" type="tel" placeholder="No WA, contoh 6281234567890">
+<input id="sandi" type="password" placeholder="Kata sandi (min. 4 huruf)">
+<button style="width:100%" id="btnAuth" onclick="prosesAuth()">MASUK</button>
+<p style="text-align:center"><a href="#" onclick="gantiMode();return false" id="linkMode">Belum punya akun? Daftar di sini</a></p>
 </div>
 
-<div id="viewer">
+<!-- APLIKASI -->
+<div id="app" style="display:none">
 <div class="kartu">
-<div class="kecil">Saldo kamu</div>
-<div class="saldo">Rp0</div>
-<div class="kecil">Bisa ditarik mulai Rp10.000</div>
-<button class="aksi" onclick="alert('Fitur tarik saldo segera dibuka')">Tarik Saldo</button>
-</div>
-<h2>Tugas Tersedia</h2>
-<div class="kartu"><h3>Nonton video 60 detik</h3><div class="kecil">Tonton sampai selesai, jangan di-skip.</div><p class="harga">+Rp500</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
-<div class="kartu"><h3>Like + Komentar</h3><div class="kecil">Like dan komentar sesuai instruksi kreator.</div><p class="harga">+Rp750</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
-<div class="kartu"><h3>Follow akun</h3><div class="kecil">Follow dan jangan unfollow minimal 30 hari.</div><p class="harga">+Rp1.000</p><button class="aksi" onclick="alert('Login dulu untuk ambil tugas')">Ambil Tugas</button></div>
+<div>Halo, <b id="namaUser"></b> (<span id="waUser"></span>)</div>
+<div style="margin-top:10px">Saldo Viewer</div>
+<div class="saldo">Rp<span id="saldo">0</span></div>
+<p style="font-size:13px">Min. tarik Rp10.000 • Proses 1x24 jam</p>
+<button onclick="tarik()">Withdraw</button>
+<button class="merah" onclick="logout()">Logout</button>
 </div>
 
-<div id="kreator" class="sembunyi">
-<h2>Buat Order Views</h2>
-<div class="kartu">
-<label class="kecil">Link video / postingan</label>
-<input placeholder="Tempel link di sini">
-<label class="kecil">Jenis tugas</label>
-<select><option>Nonton video</option><option>Like + Komentar</option><option>Follow akun</option><option>Share + Simpan</option></select>
-<label class="kecil">Jumlah viewer</label>
-<select><option>50 viewer</option><option>100 viewer</option><option>500 viewer</option><option>1.000 viewer</option></select>
-<button class="aksi" onclick="window.open('https://wa.me/628568633269?text=Halo%20Admin%20AZH%2C%20saya%20mau%20buat%20order%20views')">Order via Admin AZH</button>
-<div class="kecil">Harga dan pembayaran dikonfirmasi admin lewat WhatsApp.</div>
-</div>
-</div>
+<button class="wa" onclick="chatAdmin()">💬 Chat Admin AZH via WA</button>
 
-<a href="https://wa.me/628568633269?text=Halo%20Admin%20AZH%2C%20saya%20mau%20tanya%20soal%20AZH" target="_blank" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25D366;color:#062b16;padding:12px 24px;border-radius:999px;font-weight:bold;text-decoration:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.3)">Hubungi Admin AZH</a>
+<h3>Daftar Tugas</h3>
+<div id="daftar"></div>
+
+<h3>Riwayat Tugas Saya</h3>
+<div class="kartu riwayat" id="riwayat">Belum ada tugas diambil</div>
+</div>
 
 <script>
-function tampil(x){
-document.getElementById('viewer').classList.toggle('sembunyi',x!=='viewer');
-document.getElementById('kreator').classList.toggle('sembunyi',x!=='kreator');
-document.getElementById('btnViewer').classList.toggle('aktif',x==='viewer');
-document.getElementById('btnKreator').classList.toggle('aktif',x==='kreator');
+const WA_ADMIN="628568633269";
+
+// GANTI link target di sini sesuai akun keluarga / kreator
+const tugas=[
+{nama:"👍 Like",ket:"Suka postingan target",bayar:120,slot:20,link:"https://www.tiktok.com/"},
+{nama:"💾 Simpan",ket:"Simpan postingan target",bayar:200,slot:20,link:"https://www.tiktok.com/"},
+{nama:"▶️ Nonton 60 Detik",ket:"Tonton sampai selesai",bayar:200,slot:20,link:"https://www.tiktok.com/"},
+{nama:"💬 Komentar Bebas",ket:"Komentar sopan sesuai topik",bayar:300,slot:20,link:"https://www.tiktok.com/"},
+{nama:"🔗 Share",ket:"Bagikan postingan target",bayar:360,slot:20,link:"https://www.tiktok.com/"},
+{nama:"➕ Follow",ket:"Ikuti akun target",bayar:360,slot:20,link:"https://www.tiktok.com/"},
+{nama:"⚡ Follow Instan",ket:"Follow, jangan unfollow",bayar:400,slot:20,link:"https://www.tiktok.com/"},
+{nama:"✍️ Komentar Sesuai Permintaan",ket:"Tulis komentar dari kreator",bayar:400,slot:20,link:"https://www.tiktok.com/"}
+];
+
+let modeDaftar=false;
+let sesi=localStorage.getItem("sesiAZH")||"";
+const $=id=>document.getElementById(id);
+const users=()=>JSON.parse(localStorage.getItem("usersAZH")||"{}");
+const simpanUsers=u=>localStorage.setItem("usersAZH",JSON.stringify(u));
+
+function gantiMode(){
+modeDaftar=!modeDaftar;
+$("judulAuth").innerText=modeDaftar?"Daftar Viewer Baru":"Login Viewer";
+$("nama").style.display=modeDaftar?"block":"none";
+$("btnAuth").innerText=modeDaftar?"DAFTAR & MASUK":"MASUK";
+$("linkMode").innerText=modeDaftar?"Sudah punya akun? Login di sini":"Belum punya akun? Daftar di sini";
 }
-</script>
-</body>
-</html>
+function prosesAuth(){
+let wa=$("wa").value.trim(),sandi=$("sandi").value,nama=$("nama").value.trim();
+if(!wa||sandi.length<4){alert("Isi No WA dan sandi minimal 4 huruf bro!");return;}
+let u=users();
+if(modeDaftar){
+if(!nama){alert("Isi nama dulu bro!");return;}
+if(u[wa]){alert("No WA sudah terdaftar, tinggal login!");gantiMode();return;}
+u[wa]={nama,sandi,saldo:0,riwayat:[]};simpanUsers(u);
+}else{
+if(!u[wa]){alert("No WA belum terdaftar, daftar dulu ya!");gantiMode();return;}
+if(u[wa].sandi!==sandi){alert("Sandi salah bro!");return;}
+}
+sesi=wa;localStorage.setItem("sesiAZH",wa);mulai();
+}
+function logout(){localStorage.removeItem("sesiAZH");location.reload();}
+function dataSaya(){return users()[sesi];}
+function simpanSaya(d){let u=users();u[sesi]=d;simpanUsers(u);}
+
+function mulai(){
+let d=dataSaya();if(!d)return;
+$("layarAuth").style.display="none";$("app").style.display="block";
+$("namaUser").innerText=d.nama;$("waUser").innerText=sesi;
+$("saldo").innerText=d.saldo.toLocaleString("id-ID");
+$("daftar").innerHTML=tugas.map((t,i)=>
+`<div class="tugas"><div><b>${t.nama}</b><br><small>${t.ket}</small><br><span class="harga">Rp${t.bayar}</span> <small>• Slot ${t.slot}</small><br><a href="${t.link}" target="_blank">Buka target tugas</a></div><button onclick="ambil(${i})">Ambil & Kirim Bukti</button></div>`).join("");
+$("riwayat").innerHTML=d.riwayat.length?d.riwayat.join("<br>"):"Belum ada tugas diambil";
+}
+function kirimWA(pesan){window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(pesan),"_blank");}
+function chatAdmin(){let d=dataSaya();kirimWA("Halo Admin AZH, saya "+d.nama+" ("+sesi+") mau tanya soal tugas.");}
+function ambil(i){
+let t=tugas[i];
+let bukti=prompt(t.nama+" Rp"+t.bayar+"\n1. Buka target tugas\n2. Kerjakan\n3. Tempel nama akun / link bukti kamu di sini:");
+if(!bukti)return;
+let d=dataSaya();
+d.riwayat.unshift("⏳ "+t.nama+" Rp"+t.bayar+" - Menunggu verifikasi - "+bukti);
+simpanSaya(d);mulai();
+kirimWA("BUKTI TUGAS AZH\nNama: "+d.nama+"\nNo WA: "+sesi+"\nTugas: "+t.nama+"\nBayaran: Rp"+t.bayar+"\nBukti: "+bukti+"\nMohon diverifikasi admin 🙏");
+alert("Bukti terkirim ke WA admin! Saldo masuk setelah diverifikasi.");
+}
+function tarik(){
+let d=dataSaya();
+if(d.saldo<10000){alert("Saldo belum cukup bro, minimal Rp10.000. Saldo kamu Rp"+d.saldo.toLocaleString("id-ID"));return;}
+let tujuan=prompt("Withdraw Rp"+d.saldo.toLocaleString("id-ID")+"\nIsi e-wallet / bank + nomor tujuan:");
+if(!tujuan)return;
+d.riwayat.unshift("💸 Withdraw Rp"+d.saldo.toLocaleString("id-ID")+" ke "+tujuan+" - Sedang diproses");
+d.saldo=0;
+simpanSaya(d);mulai();
+alert("Withdraw berhasil diajukan! Dana diproses maksimal 1x24 jam.");
+}
+if(sesi&&dataSaya())mulai();
+</script></body></html>
