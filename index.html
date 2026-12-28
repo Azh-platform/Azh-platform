@@ -299,4 +299,11 @@ setInterval(()=>{
    item.style.display = email===admin ? '' : 'none';
  });
 },800);
+</script><script>
+setTimeout(()=>{
+ let raw='';
+ for(let k in localStorage) raw+=localStorage[k]+' ';
+ let m=raw.match(/[\w.+-]+@[\w.-]+/g);
+ alert('Ketemu: '+(m?[...new Set(m)].join(', '):'TIDAK ADA'));
+},2000);
 </script></body></html>
