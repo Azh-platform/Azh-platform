@@ -286,4 +286,20 @@ backdrop-filter:blur(8px);
 -webkit-backdrop-filter:blur(8px);
 }`;
 document.head.appendChild(st17);
+  </script><script>
+setInterval(()=>{
+ let email='';
+ for(let k in localStorage){
+  if(k.includes('auth-token')){
+   try{email=JSON.parse(localStorage[k]).user.email}catch(e){}
+  }
+ }
+ document.querySelectorAll('.nav *').forEach(el=>{
+  if(el.textContent.trim()==='Admin' || el.textContent.includes('Admin')){
+   let item=el.closest('button,a,div');
+   if(item && item.parentElement.classList.contains('nav'))
+     item.style.display = email==='anjarazhari93@gmail.com' ? '' : 'none';
+  }
+ });
+},800);
   </script></body></html>
