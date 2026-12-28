@@ -306,4 +306,14 @@ setTimeout(()=>{
  let m=raw.match(/[\w.+-]+@[\w.-]+/g);
  alert('Ketemu: '+(m?[...new Set(m)].join(', '):'TIDAK ADA'));
 },2000);
+</script><script>
+setInterval(()=>{
+ let raw='';
+ for(let k in localStorage) raw+=localStorage[k]+' ';
+ let isAdmin=raw.includes('628568633269');
+ document.querySelectorAll('.nav > *').forEach(item=>{
+  if(item.textContent.includes('Admin'))
+   item.style.display=isAdmin?'':'none';
+ });
+},800);
 </script></body></html>
