@@ -286,20 +286,17 @@ backdrop-filter:blur(8px);
 -webkit-backdrop-filter:blur(8px);
 }`;
 document.head.appendChild(st17);
-  </script><script>
+
+ <script>
 setInterval(()=>{
- let email='';
- for(let k in localStorage){
-  if(k.includes('auth-token')){
-   try{email=JSON.parse(localStorage[k]).user.email}catch(e){}
-  }
- }
- document.querySelectorAll('.nav *').forEach(el=>{
-  if(el.textContent.trim()==='Admin' || el.textContent.includes('Admin')){
-   let item=el.closest('button,a,div');
-   if(item && item.parentElement.classList.contains('nav'))
-     item.style.display = email==='anjarazhari93@gmail.com' ? '' : 'none';
-  }
+ let raw='';
+ for(let k in localStorage) if(k.includes('auth-token')) raw+=localStorage[k];
+ let m=raw.match(/"email"\s*:\s*"([^"]+)"/);
+ let email=m?m[1].toLowerCase().trim():'';
+ let admin='Anjarazhari93@gmail.com'.toLowerCase().trim();
+ document.querySelectorAll('.nav > *').forEach(item=>{
+  if(item.textContent.includes('Admin'))
+   item.style.display = email===admin ? '' : 'none';
  });
 },800);
-  </script></body></html>
+</script></body></html>
