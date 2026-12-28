@@ -16,10 +16,17 @@ h3{color:#FFD700;margin-top:2px}
 .nav button{font-size:12px;padding:10px 2px;margin:0}
 .sembunyi{display:none}
 .badge{background:#FFD700;color:#111;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
-a{color:#7db4ff}</style></head><body><div class="wrap">
-<h1>💰 AZH</h1><p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
+a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:flex-start}
+.ikonbulat{width:52px;height:52px;border-radius:50%;border:2px solid #FFD700;object-fit:cover;margin-top:18px}
+.pill{display:inline-block;border:1px solid #2a4a8a;border-radius:99px;padding:5px 14px;font-weight:700}
+.saldo{color:#fff !important;font-size:42px}
+.kakikartu{display:flex;justify-content:space-between;border-top:1px solid #2a4a8a;margin-top:12px;padding-top:10px;font-size:12px;color:#cfe0ff;text-align:center}
+.nav{background:rgba(3,7,20,.97) !important;align-items:flex-end}
+.nav button{background:none !important;color:#cfe0ff !important;font-size:12px}
+.nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}</style></head><body><div class="wrap">
+<div class="atas"><img class="ikonbulat" src="lonceng.jpg"><img src="logo.jpg" style="width:215px;border-radius:18px;mix-blend-mode:screen"><img class="ikonbulat" src="profil.jpg" onerror="this.src='logo.jpg'"></div><p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
 <div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
-<div id="app" class="sembunyi"><div class="card"><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><button class="abu" onclick="keluar()">Keluar</button></div><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
+<div id="app" class="sembunyi"><div class="card" style="position:relative;overflow:hidden"><span class="pill">⭐ Saldo Viewer</span><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><p class="kecil" style="max-width:55%">Saldo dapat ditarik ke e-wallet / bank</p><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen"><button style="width:auto;float:right;padding:12px 22px" onclick="halaman('dompet')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div><button class="abu" onclick="keluar()">Keluar</button></div></><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
 </div>
 <script>
 const sb=supabase.createClient('https://albmdfvgvresrscvakga.supabase.co','sb_publishable_UqpNWDoSDbBrfowgYVCzag_C7v3ti_L');
@@ -56,4 +63,227 @@ el('isi').innerHTML='<div class="card"><h3>Deposit Menunggu</h3>'+((dep||[]).map
 async function tolakWD(id){let a=prompt('Alasan tolak:');if(!a)return;adminRPC('putuskan_wd',{p_wd:id,p_berhasil:false,p_alasan:a});}
 async function adminRPC(fn,args){let{error}=await sb.rpc(fn,args);if(error)return alert(error.message);alert('Berhasil');segarkan();halAdmin();}
 async function simpanHarga(id){adminRPC('atur_harga',{p_task:id,p_harga:+el('h-'+id).value,p_bayaran:+el('b-'+id).value,p_aktif:el('a-'+id).checked});}
-</script></body></html>
+</script><script>
+let kartu=document.getElementById('saldo').parentElement;
+kartu.style.position='relative';kartu.style.overflow='hidden';
+kartu.insertAdjacentHTML('afterbegin','<span class="pill">⭐ Saldo Viewer</span><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen">');
+kartu.insertAdjacentHTML('beforeend','<button style="width:auto;float:right;padding:12px 22px" onclick="halaman(\'dompet\')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div>');
+document.querySelector('.nav').innerHTML='<button onclick="halaman(\'tugas\')">🏠<br>Beranda</button><button onclick="halaman(\'tugas\')">📋<br>Tugas</button><button class="bintang" onclick="halaman(\'order\')">★</button><button onclick="halaman(\'dompet\')">👛<br>Dompet</button><button onclick="halaman(\'saya\')">👤<br>Profil</button><button id="btnAdmin" class="sembunyi" onclick="halaman(\'admin\')">🛠<br>Admin</button>';
+</script><script>
+let pills=document.querySelectorAll('.pill');
+for(let i=1;i<pills.length;i++)pills[i].remove();
+let koins=kartu.querySelectorAll('img');
+for(let i=1;i<koins.length;i++)koins[i].remove();
+let tariks=[...kartu.querySelectorAll('button')].filter(b=>b.textContent.includes('Tarik Saldo'));
+for(let i=1;i<tariks.length;i++)tariks[i].remove();
+let kakis=kartu.querySelectorAll('.kakikartu');
+for(let i=1;i<kakis.length;i++)kakis[i].remove();
+let logo=document.querySelector('.atas img:nth-child(2)');
+logo.style.width='185px';logo.style.height='108px';logo.style.objectFit='cover';
+</script><script>
+let b=document.querySelector('.nav .bintang');
+b.style.width='48px';b.style.height='48px';
+b.style.fontSize='23px';b.style.marginTop='-14px';
+</script><script>
+let b2=document.querySelector('.nav .bintang');
+b2.innerHTML='★<br><span style="font-size:12px;color:#cfe0ff">Order</span>';
+b2.style.width='auto';b2.style.height='auto';
+b2.style.background='none';b2.style.border='none';
+b2.style.fontSize='21px';b2.style.marginTop='0';
+kartu.style.padding='13px 15px';
+document.getElementById('saldo').style.fontSize='31px';
+document.getElementById('halo').style.fontSize='12px';
+let pill=kartu.querySelector('.pill');
+pill.style.fontSize='13px';pill.style.padding='3px 11px';
+let koin=kartu.querySelector('img');
+koin.style.width='84px';koin.style.top='34px';
+let teks=kartu.querySelector('p');
+if(teks){teks.style.fontSize='12px';teks.style.margin='2px 0';}
+let tarik=[...kartu.querySelectorAll('button')].find(x=>x.textContent.includes('Tarik'));
+tarik.style.padding='9px 17px';tarik.style.fontSize='14px';
+let kaki=kartu.querySelector('.kakikartu');
+kaki.style.fontSize='10px';kaki.style.marginTop='8px';kaki.style.paddingTop='7px';
+let keluar=[...kartu.querySelectorAll('button')].find(x=>x.textContent.trim()=='Keluar');
+keluar.style.padding='8px';keluar.style.fontSize='14px';keluar.style.marginTop='8px';
+</script><script>
+let b3=document.querySelector('.nav .bintang');
+b3.innerHTML='★<br><span style="font-size:12px;color:#cfe0ff">Order</span>';
+b3.style.setProperty('width','auto','important');
+b3.style.setProperty('height','auto','important');
+b3.style.setProperty('background','none','important');
+b3.style.setProperty('border','none','important');
+b3.style.setProperty('font-size','21px','important');
+b3.style.setProperty('margin-top','0','important');
+kartu.style.padding='13px 15px';
+document.getElementById('saldo').style.setProperty('font-size','31px','important');
+let koin2=kartu.querySelector('img');
+koin2.style.width='84px';koin2.style.top='34px';
+let tarik2=[...kartu.querySelectorAll('button')].find(x=>x.textContent.includes('Tarik'));
+tarik2.style.padding='9px 17px';tarik2.style.fontSize='14px';
+let keluar2=[...kartu.querySelectorAll('button')].find(x=>x.textContent.trim()=='Keluar');
+keluar2.style.padding='8px';keluar2.style.fontSize='14px';keluar2.style.marginTop='8px';
+</script><script>
+let nav=document.querySelector('.nav');
+nav.style.setProperty('align-items','center','important');
+nav.querySelectorAll('button').forEach(x=>{
+x.style.setProperty('line-height','1.25','important');
+x.style.setProperty('padding','6px 2px','important');
+x.style.setProperty('vertical-align','middle','important');
+});
+let b4=document.querySelector('.nav .bintang');
+b4.style.setProperty('transform','translateY(3px)','important');
+let k4=document.getElementById('saldo').parentElement;
+k4.style.padding='12px 14px';
+document.getElementById('saldo').style.setProperty('font-size','30px','important');
+let koin4=k4.querySelector('img');
+koin4.style.width='80px';koin4.style.top='32px';
+                    </script><script>
+let b5=document.querySelector('.nav .bintang');
+b5.innerHTML='<span style="display:block;line-height:.85;font-size:20px">★</span><span style="display:block;line-height:1;font-size:12px;color:#cfe0ff;margin-top:2px">Order</span>';
+b5.style.setProperty('line-height','1','important');
+b5.style.setProperty('transform','none','important');
+                    </script><script>
+let k6=document.getElementById('saldo').parentElement;
+let p6=k6.querySelector('p');
+if(p6)p6.style.display='none';
+let halo6=document.getElementById('halo');
+halo6.style.display='inline-block';
+halo6.style.marginLeft='10px';
+let keluar6=[...k6.querySelectorAll('button')].find(x=>x.textContent.trim()=='Keluar');
+keluar6.style.setProperty('background','none','important');
+keluar6.style.setProperty('border','1px solid #2a4a8a','important');
+keluar6.style.width='auto';keluar6.style.float='left';
+keluar6.style.padding='6px 16px';keluar6.style.fontSize='13px';
+keluar6.style.marginTop='10px';keluar6.style.color='#cfe0ff';
+let kaki6=k6.querySelector('.kakikartu');
+kaki6.style.marginTop='6px';kaki6.style.paddingTop='6px';
+                    </script><script>
+let k7=document.getElementById('saldo').parentElement;
+let tarik7=[...k7.querySelectorAll('button')].find(x=>x.textContent.includes('Tarik'));
+tarik7.style.float='none';
+tarik7.style.display='block';
+tarik7.style.margin='8px 0 4px';
+document.getElementById('saldo').after(tarik7);
+                    </script><script>
+let st9=document.createElement('style');
+st9.textContent='@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}';
+document.head.appendChild(st9);
+let k9=document.getElementById('saldo').parentElement;
+let koin9=k9.querySelector('img');
+koin9.style.top='82px';koin9.style.right='14px';
+koin9.style.width='98px';koin9.style.height='98px';
+koin9.style.objectFit='cover';
+koin9.style.borderRadius='50%';
+koin9.style.border='2px solid rgba(255,215,0,.85)';
+koin9.style.boxShadow='0 0 22px rgba(255,190,0,.55),0 8px 18px rgba(0,0,0,.5)';
+koin9.style.mixBlendMode='normal';
+koin9.style.animation='melayang 3s ease-in-out infinite';
+                    </script><script>
+let k10=document.getElementById('saldo').parentElement;
+let koin10=k10.querySelector('img');
+koin10.style.animation='none';
+koin10.style.top='68px';
+koin10.style.width='92px';koin10.style.height='92px';
+let kaki10=k10.querySelector('.kakikartu');
+kaki10.style.width='72%';
+                    </script><script>
+let k11=document.getElementById('saldo').parentElement;
+let koin11=k11.querySelector('img');
+koin11.style.border='none';
+koin11.style.borderRadius='0';
+koin11.style.boxShadow='none';
+koin11.style.mixBlendMode='screen';
+koin11.style.width='112px';koin11.style.height='auto';
+koin11.style.top='56px';koin11.style.right='10px';
+let kaki11=k11.querySelector('.kakikartu');
+kaki11.style.width='100%';
+                    </script><script>
+let k13=document.getElementById('saldo').parentElement;
+let koin13=k13.querySelector('img');
+koin13.style.width='96px';
+koin13.style.top='80px';
+koin13.style.right='16px';
+                    </script><script>
+let k12=document.getElementById('saldo').parentElement;
+let koin12=k12.querySelector('img');
+koin12.style.webkitMaskImage='radial-gradient(ellipse at center, black 52%, transparent 72%)';
+koin12.style.maskImage='radial-gradient(ellipse at center, black 52%, transparent 72%)';
+koin12.style.top='44px';koin12.style.right='6px';
+koin12.style.width='124px';
+let kaki12=k12.querySelector('.kakikartu');
+kaki12.style.width='74%';
+                    </script><script>
+let atas=document.querySelector('.atas');
+atas.style.alignItems='center';
+atas.style.marginBottom='2px';
+let logo14=atas.querySelector('img:nth-child(2)');
+logo14.style.webkitMaskImage='radial-gradient(ellipse at center, black 58%, transparent 76%)';
+logo14.style.maskImage='radial-gradient(ellipse at center, black 58%, transparent 76%)';
+logo14.style.width='178px';logo14.style.height='104px';
+let ikon14=atas.querySelectorAll('.ikonbulat');
+ikon14.forEach(x=>{
+x.style.width='46px';x.style.height='46px';
+x.style.marginTop='0';
+x.style.border='1.5px solid rgba(255,215,0,.8)';
+});
+                    </script><script>
+let nav15=document.querySelector('.nav');
+nav15.style.setProperty('align-items','stretch','important');
+nav15.querySelectorAll('button').forEach(x=>{
+x.style.setProperty('display','flex','important');
+x.style.setProperty('flex-direction','column','important');
+x.style.setProperty('align-items','center','important');
+x.style.setProperty('justify-content','flex-end','important');
+x.style.setProperty('height','56px','important');
+x.style.setProperty('gap','3px','important');
+x.style.setProperty('line-height','1','important');
+x.style.setProperty('padding','4px 2px 6px','important');
+});
+                    </script><script>
+let st16=document.createElement('style');
+st16.textContent=`
+body{
+background:
+radial-gradient(700px 340px at 50% -60px, rgba(0,110,255,.60), transparent 65%),
+radial-gradient(500px 260px at 85% 30%, rgba(255,190,0,.16), transparent 65%),
+radial-gradient(600px 320px at 10% 75%, rgba(0,70,220,.35), transparent 65%),
+linear-gradient(180deg,#04122e 0%,#020617 55%,#01040f 100%) !important;
+background-attachment:fixed !important;
+}
+body::before{
+content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:
+radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+radial-gradient(1px 1px at 28% 42%, #cfe0ff, transparent),
+radial-gradient(1.5px 1.5px at 46% 12%, #fff, transparent),
+radial-gradient(1px 1px at 63% 34%, #ffe9a8, transparent),
+radial-gradient(1.5px 1.5px at 78% 16%, #fff, transparent),
+radial-gradient(1px 1px at 90% 48%, #cfe0ff, transparent),
+radial-gradient(1px 1px at 8% 66%, #ffe9a8, transparent),
+radial-gradient(1.5px 1.5px at 36% 78%, #fff, transparent),
+radial-gradient(1px 1px at 70% 84%, #cfe0ff, transparent),
+radial-gradient(1px 1px at 94% 72%, #fff, transparent);
+opacity:.8;
+}`;
+document.head.appendChild(st16);
+                    </script><script>
+let st17=document.createElement('style');
+st17.textContent=`
+body{
+background:
+linear-gradient(180deg, rgba(2,6,23,.25), rgba(2,6,23,.72)),
+url('latar.jpg') center top / cover no-repeat fixed !important;
+}
+body::before{display:none !important}
+.card{
+background:rgba(4,18,46,.74) !important;
+backdrop-filter:blur(6px);
+-webkit-backdrop-filter:blur(6px);
+}
+.nav{
+background:rgba(2,8,26,.88) !important;
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+}`;
+document.head.appendChild(st17);
+  </script></body></html>
