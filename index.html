@@ -1,6 +1,22 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZH - Tugas Berbayar</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#0f172a;color:#e2e8f0}.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px 0}input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px}button{background:#16a34a;border:0;font-weight:700}.abu{background:#334155}.merah{background:#dc2626}.kuning{background:#d97706}h1{text-align:center;color:#4ade80}.saldo{font-size:28px;font-weight:800;color:#4ade80}.kecil{font-size:13px;color:#94a3b8}.nav{display:flex;gap:6px;position:sticky;bottom:0;background:#0f172a;padding:8px 0}.nav button{font-size:12px;padding:10px 2px}.sembunyi{display:none}.badge{background:#14532d;padding:3px 9px;border-radius:99px;font-size:12px}
-</style></head><body><div class="wrap">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZH - Tugas Berbayar</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;color:#fff;background:#050914 url('latar.jpg') center/cover fixed}
+body::before{content:'';position:fixed;inset:0;background:rgba(3,7,20,.78);z-index:-1}
+.wrap{max-width:520px;margin:auto;padding:16px 16px 90px}
+.card{background:linear-gradient(150deg,rgba(10,42,107,.92),rgba(5,9,20,.95));border:1.5px solid #FFD700;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #2a4a8a;background:#0d1730;color:#fff;font-size:16px}
+button{background:linear-gradient(90deg,#FFD700,#ffaa00);border:0;color:#111;font-weight:800}
+.abu{background:#12295e;color:#cfe0ff;border:1px solid #2a4a8a}
+.merah{background:#dc2626;color:#fff}
+.kuning{background:#d97706;color:#fff}
+h1{text-align:center;color:#FFD700;font-size:40px;letter-spacing:3px;margin:10px 0 2px;text-shadow:0 2px 14px rgba(255,215,0,.45)}
+h3{color:#FFD700;margin-top:2px}
+.saldo{font-size:34px;font-weight:800;color:#FFD700}
+.kecil{font-size:13px;color:#9db8ff}
+.nav{display:flex;gap:6px;position:fixed;left:0;right:0;bottom:0;background:rgba(5,9,20,.96);border-top:1.5px solid #FFD700;padding:8px}
+.nav button{font-size:12px;padding:10px 2px;margin:0}
+.sembunyi{display:none}
+.badge{background:#FFD700;color:#111;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
+a{color:#7db4ff}</style></head><body><div class="wrap">
 <h1>💰 AZH</h1><p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
 <div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
 <div id="app" class="sembunyi"><div class="card"><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><button class="abu" onclick="keluar()">Keluar</button></div><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
