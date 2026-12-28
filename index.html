@@ -316,4 +316,11 @@ setInterval(()=>{
    item.style.display=isAdmin?'':'none';
  });
 },800);
+</script><script>
+let alertAsli=window.alert;
+window.alert=function(pesan){
+ if(String(pesan).includes('duplicate key'))
+  pesan='Tugas ini sudah kamu kerjakan. Cari tugas lain ya.';
+ alertAsli(pesan);
+};
 </script></body></html>
