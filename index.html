@@ -1,122 +1,43 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZH</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#040b1c;color:#fff;padding-bottom:76px;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;width:100vw;height:100lvh;background:url('latar.jpg') center/cover no-repeat;z-index:-1;transform:translateZ(0)}
-header{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 18px 0}
-.atas{width:40px;height:40px;border-radius:50%;border:1.5px solid #d4a017;object-fit:cover;margin-top:22px;box-shadow:0 0 12px rgba(212,160,23,.45)}
-.logo{width:200px;height:118px;object-fit:cover;object-position:center;-webkit-mask-image:radial-gradient(ellipse 72% 72% at center,#000 52%,transparent 76%);mask-image:radial-gradient(ellipse 72% 72% at center,#000 52%,transparent 76%)}
-.kartu{margin:0 18px 12px;background:linear-gradient(135deg,rgba(16,41,79,.88),rgba(7,20,43,.88));border:1.5px solid #d4a017;border-radius:16px;padding:11px 14px;box-shadow:0 0 18px rgba(212,160,23,.35);position:relative;overflow:hidden;backdrop-filter:blur(4px)}
-.label{display:inline-block;background:rgba(13,33,68,.9);border:1px solid #2a4a80;padding:4px 10px;border-radius:20px;font-weight:bold;font-size:12.5px}
-.kartu h2{font-size:32px;margin:5px 0 2px}
-.kartu p{color:#9db2d5;max-width:46%;font-size:12px}
-.koin{position:absolute;right:8px;top:20px;width:90px;height:74px;object-fit:cover;object-position:center;-webkit-mask-image:radial-gradient(ellipse 70% 70% at center,#000 50%,transparent 74%);mask-image:radial-gradient(ellipse 70% 70% at center,#000 50%,transparent 74%)}
-.tarik{position:absolute;right:14px;bottom:46px;background:linear-gradient(#ffe98a,#e0aa1e);border:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer}
-.info{display:flex;justify-content:space-between;border-top:1px solid #2a4a80;margin-top:10px;padding-top:8px;font-size:11px}
-.info small{color:#9db2d5;display:block}
-.judul{display:flex;justify-content:space-between;align-items:center;margin:2px 18px 9px;text-shadow:0 2px 8px #000}
-.judul h3{font-size:20px}
-.riwayat{background:rgba(10,24,48,.85);border:1.5px solid #d4a017;color:#f5c542;padding:7px 13px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
-.tugas{margin:0 18px 9px;background:linear-gradient(135deg,rgba(13,33,68,.88),rgba(7,20,43,.88));border:1.5px solid #35507e;border-radius:15px;padding:9px 11px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(4px)}
-.ikon{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid #d4a017;object-fit:cover;box-shadow:0 0 12px rgba(212,160,23,.45)}
-.tugas .isi{flex:1}
-.tugas b{font-size:15.5px}
-.tugas p{color:#9db2d5;font-size:11.5px;margin:2px 0 5px}
-.harga{display:inline-block;border:1px solid #d4a017;color:#f5c542;padding:2px 10px;border-radius:16px;font-weight:bold;background:rgba(10,24,48,.9);font-size:13px}
-.ambil{background:linear-gradient(#ffe98a,#e0aa1e);border:none;padding:9px 8px;border-radius:11px;font-weight:bold;font-size:12px;cursor:pointer;white-space:nowrap}
-form{margin:0 18px;background:rgba(10,24,48,.9);border:1.5px solid #d4a017;border-radius:18px;padding:16px}
-select,input{width:100%;padding:13px;margin-bottom:12px;border-radius:11px;border:1px solid #35507e;background:#040b1c;color:#fff}
-form .tarik{position:static;width:100%;padding:12px;font-size:15px}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,15,34,.94);border-top:1.5px solid #d4a017;display:flex;justify-content:space-around;align-items:flex-end;padding:7px 0 10px}
-nav button{background:none;border:none;color:#c7d4ee;font-size:11px;cursor:pointer}
-nav .aktif{color:#f5c542}
-nav .tengah{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a4a80,#07142b);border:2.5px solid #f5c542;color:#f5c542;font-size:26px;margin-top:-26px;box-shadow:0 0 18px rgba(245,197,66,.65)}
-.navikon{width:32px;height:32px;object-fit:cover;display:block;margin:0 auto 1px;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 74%);mask-image:radial-gradient(circle,#000 58%,transparent 74%)}
-.sembunyi{display:none}
-</style>
-</head>
-<body>
-
-<header>
-  <img class="atas" src="lonceng.jpg">
-  <img class="logo" src="logo.jpg">
-  <img class="atas" src="profil.jpg">
-</header>
-
-<div class="kartu">
-  <span class="label">⭐ Saldo Viewer</span>
-  <img class="koin" src="koin.jpg">
-  <h2 id="saldo">Rp0</h2>
-  <p>Saldo dapat ditarik ke e-wallet / bank</p>
-  <button class="tarik" onclick="alert('Minimal tarik Rp10.000')">Tarik Saldo 👛</button>
-  <div class="info">
-    <div><small>👛 Min. Tarik</small><b>Rp10.000</b></div>
-    <div><small>🕐 Proses</small><b>1 x 24 Jam</b></div>
-    <div><small>🛡️ Aman &amp;</small><b>Terpercaya</b></div>
-  </div>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZH - Tugas Berbayar</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#0f172a;color:#e2e8f0}.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#1e293b;border-radius:16px;padding:16px;margin:12px 0}input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px}button{background:#16a34a;border:0;font-weight:700}.abu{background:#334155}.merah{background:#dc2626}.kuning{background:#d97706}h1{text-align:center;color:#4ade80}.saldo{font-size:28px;font-weight:800;color:#4ade80}.kecil{font-size:13px;color:#94a3b8}.nav{display:flex;gap:6px;position:sticky;bottom:0;background:#0f172a;padding:8px 0}.nav button{font-size:12px;padding:10px 2px}.sembunyi{display:none}.badge{background:#14532d;padding:3px 9px;border-radius:99px;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>💰 AZH</h1><p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
+<div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
+<div id="app" class="sembunyi"><div class="card"><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><button class="abu" onclick="keluar()">Keluar</button></div><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
 </div>
-
-<section id="halPekerja">
-  <div class="judul"><h3>Daftar Tugas</h3>
-  <button class="riwayat" onclick="alert('Riwayat segera hadir')">🕐 Riwayat &gt;</button></div>
-  <div id="daftar"></div>
-</section>
-
-<section id="halKreator" class="sembunyi">
-  <div class="judul"><h3>Buat Order</h3></div>
-  <form onsubmit="buatOrder(event)">
-    <select id="platform"><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>YouTube</option></select>
-    <select id="jenis" onchange="hitung()">
-      <option value="300">Like (Rp300)</option>
-      <option value="750">Komentar (Rp750)</option>
-      <option value="900">Share (Rp900)</option>
-      <option value="900">Follow (Rp900)</option>
-    </select>
-    <input id="link" placeholder="Link target (profil / postingan)" required>
-    <input id="slot" type="number" min="1" value="10" oninput="hitung()">
-    <p style="margin-bottom:12px">Total: <b style="color:#f5c542" id="total">Rp3.000</b></p>
-    <button class="tarik">Buat Order</button>
-  </form>
-</section>
-
-<nav>
-  <button class="aktif" onclick="tampil('pekerja',this)"><img class="navikon" src="rumah.jpg">Beranda</button>
-  <button onclick="tampil('pekerja',this)"><img class="navikon" src="papan.jpg">Tugas</button>
-  <button class="tengah" onclick="tampil('kreator',this)">★</button>
-  <button onclick="alert('Dompet segera hadir')"><img class="navikon" src="dompet.jpg">Dompet</button>
-  <button onclick="alert('Profil segera hadir')"><img class="navikon" src="profil.jpg">Profil</button>
-</nav>
-
 <script>
-let saldo=0;
-const tugas=[
- {ikon:'like.jpg',nama:'Like',desc:'Suka postingan / video',harga:120},
- {ikon:'komentar.jpg',nama:'Komentar',desc:'Tulis komentar sesuai instruksi',harga:300},
- {ikon:'share.jpg',nama:'Share',desc:'Bagikan ke media sosial',harga:360},
- {ikon:'follow.jpg',nama:'Follow',desc:'Ikuti akun target',harga:360}
-];
-const rp=n=>'Rp'+n.toLocaleString('id-ID');
-document.getElementById('daftar').innerHTML=tugas.map((t,i)=>`
- <div class="tugas"><img class="ikon" src="${t.ikon}">
- <div class="isi"><b>${t.nama}</b><p>${t.desc}</p>
- <span class="harga">⭐ ${rp(t.harga)}</span></div>
- <button class="ambil" onclick="ambil(${i})">Ambil Tugas &gt;</button></div>`).join('');
-function ambil(i){saldo+=tugas[i].harga;
- document.getElementById('saldo').textContent=rp(saldo);
- alert('Tugas '+tugas[i].nama+' selesai, +'+rp(tugas[i].harga));}
-function hitung(){document.getElementById('total').textContent=
- rp(document.getElementById('jenis').value*document.getElementById('slot').value);}
-function buatOrder(e){e.preventDefault();alert('Order berhasil dibuat');}
-function tampil(hal,btn){
- document.getElementById('halPekerja').classList.toggle('sembunyi',hal!=='pekerja');
- document.getElementById('halKreator').classList.toggle('sembunyi',hal!=='kreator');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif'));
- btn.classList.add('aktif');}
-</script>
-</body>
-</html>
+const sb=supabase.createClient('https://albmdfvgvresrscvakga.supabase.co','sb_publishable_UqpNWDoSDbBrfowgYVCzag_C7v3ti_L');
+let saya=null,profil=null;
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const el=id=>document.getElementById(id);
+function emailWA(){let w=el('wa').value.replace(/\D/g,'');if(w.startsWith('0'))w='62'+w.slice(1);if(!w.startsWith('62'))w='62'+w;return{wa:w,email:w+'@azh.local'}}
+async function daftar(){let{wa,email}=emailWA();if(wa.length<10)return el('pesan').textContent='No WA belum benar';let{error}=await sb.auth.signUp({email,password:el('sandi').value,options:{data:{nama:el('nama').value||'Pengguna',wa:wa,ref:el('ref').value.trim().toUpperCase()}}});el('pesan').textContent=error?error.message:'Daftar berhasil, sekarang pencet Masuk';}
+async function masuk(){let{email}=emailWA();let{error}=await sb.auth.signInWithPassword({email,password:el('sandi').value});if(error)return el('pesan').textContent='Gagal masuk: '+error.message;cekSesi();}
+async function keluar(){await sb.auth.signOut();location.reload();}
+async function cekSesi(){let{data}=await sb.auth.getSession();if(!data.session)return;saya=data.session.user;let{data:p,error}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(error)return el('pesan').textContent='Profil belum ada: '+error.message;profil=p;el('auth').classList.add('sembunyi');el('app').classList.remove('sembunyi');if(p.role==='admin')el('btnAdmin').classList.remove('sembunyi');gambarProfil();halaman('tugas');}
+function gambarProfil(){el('halo').textContent='Halo, '+profil.nama;el('saldo').textContent=rp(profil.saldo);}
+async function segarkan(){let{data}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(data){profil=data;gambarProfil();}}
+cekSesi();
+async function halaman(h){if(h==='tugas')return halTugas();if(h==='order')return halOrder();if(h==='dompet')return halDompet();if(h==='saya')return halSaya();if(h==='admin')return halAdmin();}
+async function halTugas(){el('isi').innerHTML='<div class="card">Memuat tugas...</div>';let{data,error}=await sb.from('orders').select('*,task_types(nama)').eq('status','aktif').neq('pemilik',saya.id);if(error)return el('isi').innerHTML='<div class="card">'+error.message+'</div>';let list=(data||[]).filter(o=>o.slot_selesai<o.jumlah_slot);let head=profil.username_tiktok?'':'<div class="card"><b>Isi username TikTok dulu</b><input id="un" placeholder="@username"><button onclick="simpanUn()">Simpan</button></div>';if(!list.length)return el('isi').innerHTML=head+'<div class="card">Belum ada tugas tersedia. Cek lagi nanti ya.</div>';el('isi').innerHTML=head+list.map(o=>`<div class="card"><span class="badge">${o.task_types?.nama||'Tugas'}</span> <b>${rp(o.bayaran_viewer)}</b><p class="kecil">Sisa kuota: ${o.jumlah_slot-o.slot_selesai}<br>${o.instruksi||''}</p><a href="${o.link_target}" target="_blank" style="color:#4ade80">Buka link tugas</a><input type="file" accept="image/*" id="f-${o.id}"><button onclick="kirimBukti('${o.id}')">Kirim Bukti Screenshot</button></div>`).join('');}
+async function simpanUn(){let{error}=await sb.rpc('simpan_username',{p_username:el('un').value});if(error)return alert(error.message);await segarkan();halTugas();}
+async function kirimBukti(orderId){if(!profil.username_tiktok)return alert('Isi username TikTok dulu di atas');let f=el('f-'+orderId).files[0];if(!f)return alert('Pilih screenshot dulu');let path=saya.id+'/'+Date.now()+'-'+f.name;let{error:e1}=await sb.storage.from('bukti').upload(path,f);if(e1)return alert(e1.message);let{error}=await sb.rpc('kirim_bukti',{p_order:orderId,p_bukti:path,p_username:profil.username_tiktok});if(error)return alert(error.message);alert('Bukti terkirim, menunggu dicek');segarkan();halTugas();}
+async function halOrder(){let{data:tt}=await sb.from('task_types').select('*').eq('aktif',true);let{data:orders}=await sb.from('orders').select('*,task_types(nama)').eq('pemilik',saya.id).order('created_at',{ascending:false});let ids=(orders||[]).map(o=>o.id);let subs=[];if(ids.length){let r=await sb.from('submissions').select('*').in('order_id',ids).eq('status','menunggu');subs=r.data||[];}
+el('isi').innerHTML=`<div class="card"><h3>Pasang Order</h3><select id="o-task">${(tt||[]).map(t=>`<option value="${t.id}">${t.nama} - ${rp(t.harga_advertiser)}/orang</option>`).join('')}</select><input id="o-link" placeholder="Link YouTube / TikTok / dll"><input id="o-instruksi" placeholder="Instruksi, contoh: tonton 3 menit lalu like"><input id="o-jumlah" type="number" value="10" min="1"><button onclick="buatOrder()">Pasang & Bayar dari Saldo</button></div>`+(subs.length?'<div class="card"><h3>Bukti Masuk</h3>'+subs.map(s=>`<p class="kecil">@${s.username_tiktok||''}</p><button onclick="lihatBukti('${s.bukti_url}')">Lihat Screenshot</button><button onclick="putusBukti('${s.id}',true)">Terima</button><button class="merah" onclick="putusBukti('${s.id}',false)">Tolak</button>`).join('')+'</div>':'')+'<div class="card"><h3>Order Saya</h3>'+((orders||[]).map(o=>`<p>${o.task_types?.nama||''} • sisa ${o.jumlah_slot-o.slot_selesai}/${o.jumlah_slot} • ${o.status}<br><span class="kecil">${o.link_target}</span>${o.status==='aktif'?`<button class="kuning" onclick="batalOrder('${o.id}')">Batalkan & Refund Sisa</button>`:''}</p>`).join('')||'Belum ada order')+'</div>';}
+async function buatOrder(){let{error}=await sb.rpc('buat_order',{p_task:el('o-task').value,p_link:el('o-link').value,p_instruksi:el('o-instruksi').value,p_slot:+el('o-jumlah').value});if(error)return alert(error.message);alert('Order tayang');segarkan();halOrder();}
+async function batalOrder(id){if(!confirm('Batalkan order ini?'))return;let{error}=await sb.rpc('batal_order',{p_order:id});if(error)return alert(error.message);segarkan();halOrder();}
+async function lihatBukti(path){let{data,error}=await sb.storage.from('bukti').createSignedUrl(path,600);if(error)return alert(error.message);window.open(data.signedUrl,'_blank');}
+async function putusBukti(id,terima){let alasan=terima?null:prompt('Alasan menolak:');if(!terima&&!alasan)return;let{error}=await sb.rpc('putuskan_bukti',{p_submission:id,p_terima:terima,p_alasan:alasan});if(error)return alert(error.message);segarkan();halOrder();}
+async function halDompet(){let{data:led}=await sb.from('wallet_ledger').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(30);let{data:wd}=await sb.from('withdrawals').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10);let{data:dep}=await sb.from('deposits').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10);
+el('isi').innerHTML=`<div class="card"><h3>Deposit Saldo</h3><input id="d-nominal" type="number" placeholder="Nominal, contoh 50000"><select id="d-metode"><option>DANA</option><option>OVO</option><option>GoPay</option><option>Transfer Bank</option></select><button onclick="mintaDeposit()">Minta Deposit</button><p class="kecil">Setelah minta, transfer ke admin lalu kirim bukti lewat WhatsApp admin.</p>${(dep||[]).map(d=>`<p class="kecil">Deposit ${rp(d.jumlah)} • ${d.status}</p>`).join('')}</div><div class="card"><h3>Tarik Saldo</h3><input id="w-nominal" type="number" placeholder="Nominal penarikan"><select id="w-jenis"><option>DANA</option><option>OVO</option><option>GoPay</option><option>Bank</option></select><input id="w-nomor" placeholder="Nomor tujuan" value="${profil.penarikan_nomor||''}"><input id="w-nama" placeholder="Nama pemilik" value="${profil.penarikan_nama||''}"><button onclick="mintaWD()">Ajukan Penarikan</button>${(wd||[]).map(w=>`<p class="kecil">WD ${rp(w.jumlah)} • ${w.status}</p>`).join('')}</div><div class="card"><h3>Riwayat Saldo</h3>${(led||[]).map(l=>`<p>${rp(l.jumlah)} • ${l.jenis}<br><span class="kecil">${l.keterangan||''}</span></p>`).join('')||'Belum ada riwayat'}</div>`;}
+async function mintaDeposit(){let{error}=await sb.rpc('ajukan_deposit',{p_jumlah:+el('d-nominal').value,p_metode:el('d-metode').value,p_bukti:''});if(error)return alert(error.message);alert('Permintaan deposit tercatat, hubungi admin untuk transfer');halDompet();}
+async function mintaWD(){let{error:e1}=await sb.rpc('simpan_penarikan',{p_jenis:el('w-jenis').value,p_nomor:el('w-nomor').value,p_nama:el('w-nama').value});if(e1)return alert(e1.message);let{error}=await sb.rpc('ajukan_wd',{p_jumlah:+el('w-nominal').value});if(error)return alert(error.message);alert('Penarikan diajukan');segarkan();halDompet();}
+async function halSaya(){let{data}=await sb.from('submissions').select('*').eq('viewer',saya.id).order('created_at',{ascending:false}).limit(30);el('isi').innerHTML=`<div class="card"><h3>Akun Saya</h3><p class="kecil">WA: ${profil.wa||'-'}<br>Username TikTok: ${profil.username_tiktok||'belum diisi'}</p><input id="un2" placeholder="@username TikTok" value="${profil.username_tiktok||''}"><button onclick="simpanUn2()">Simpan Username</button></div><div class="card"><h3>Tugas Saya</h3>${(data||[]).map(s=>`<p>${s.status} ${s.alasan_tolak?'• '+s.alasan_tolak:''}${s.status==='ditolak'?`<button class="kuning" onclick="banding('${s.id}')">Ajukan Banding</button>`:''}</p>`).join('')||'Belum mengerjakan tugas'}</div>`;}
+async function simpanUn2(){let{error}=await sb.rpc('simpan_username',{p_username:el('un2').value});if(error)return alert(error.message);await segarkan();halSaya();}
+async function banding(id){let a=prompt('Alasan banding:');if(!a)return;let{error}=await sb.rpc('ajukan_banding',{p_submission:id,p_alasan:a});if(error)return alert(error.message);alert('Banding terkirim ke admin');}
+async function halAdmin(){let{data:dep}=await sb.from('deposits').select('*').eq('status','menunggu');let{data:wd}=await sb.from('withdrawals').select('*').eq('status','menunggu');let{data:tt}=await sb.from('task_types').select('*');let{data:ap}=await sb.from('appeals').select('*').eq('status','menunggu');
+el('isi').innerHTML='<div class="card"><h3>Deposit Menunggu</h3>'+((dep||[]).map(d=>`<p>${rp(d.jumlah)} • ${d.metode}<button onclick="adminRPC('setujui_deposit',{p_deposit:'${d.id}'})">Setujui</button><button class="merah" onclick="adminRPC('putuskan_deposit',{p_deposit:'${d.id}',p_berhasil:false})">Tolak</button></p>`).join('')||'Kosong')+'</div><div class="card"><h3>WD Menunggu</h3>'+((wd||[]).map(w=>`<p>${rp(w.jumlah)} ke ${w.jenis} ${w.nomor} a.n. ${w.nama_pemilik}<button onclick="adminRPC('putuskan_wd',{p_wd:'${w.id}',p_berhasil:true})">Sudah Transfer</button><button class="merah" onclick="tolakWD('${w.id}')">Tolak</button></p>`).join('')||'Kosong')+'</div><div class="card"><h3>Banding</h3>'+((ap||[]).map(a=>`<p>${a.alasan}<button onclick="adminRPC('putuskan_banding',{p_appeal:'${a.id}',p_viewer_menang:true})">Viewer Menang</button><button class="merah" onclick="adminRPC('putuskan_banding',{p_appeal:'${a.id}',p_viewer_menang:false})">Viewer Kalah</button></p>`).join('')||'Kosong')+'</div><div class="card"><h3>Harga Tugas</h3>'+(tt||[]).map(t=>`<p>${t.nama}<input id="h-${t.id}" type="number" value="${t.harga_advertiser}"><input id="b-${t.id}" type="number" value="${t.bayaran_viewer}"><label><input type="checkbox" id="a-${t.id}" ${t.aktif?'checked':''} style="width:auto"> Aktif</label><button onclick="simpanHarga('${t.id}')">Simpan</button></p>`).join('')+'</div>';}
+async function tolakWD(id){let a=prompt('Alasan tolak:');if(!a)return;adminRPC('putuskan_wd',{p_wd:id,p_berhasil:false,p_alasan:a});}
+async function adminRPC(fn,args){let{error}=await sb.rpc(fn,args);if(error)return alert(error.message);alert('Berhasil');segarkan();halAdmin();}
+async function simpanHarga(id){adminRPC('atur_harga',{p_task:id,p_harga:+el('h-'+id).value,p_bayaran:+el('b-'+id).value,p_aktif:el('a-'+id).checked});}
+</script></body></html>
