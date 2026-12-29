@@ -285,7 +285,7 @@ background:rgba(2,8,26,.88) !important;
 backdrop-filter:blur(8px);
 -webkit-backdrop-filter:blur(8px);
 }`;
-document.head.appendChild(st17);
+document.head.appendChild(st17);</script>
 
  <script>
 setInterval(()=>{
@@ -299,14 +299,7 @@ setInterval(()=>{
    item.style.display = email===admin ? '' : 'none';
  });
 },800);
-</script><script>
-setTimeout(()=>{
- let raw='';
- for(let k in localStorage) raw+=localStorage[k]+' ';
- let m=raw.match(/[\w.+-]+@[\w.-]+/g);
- alert('Ketemu: '+(m?[...new Set(m)].join(', '):'TIDAK ADA'));
-},2000);
-</script><script>
+  </script><script>
 setInterval(()=>{
  let raw='';
  for(let k in localStorage) raw+=localStorage[k]+' ';
@@ -341,4 +334,120 @@ body::before{display:none !important}
 .card{background:rgba(4,18,46,.72) !important}
 `;
 document.head.appendChild(st18);
+</script><script>
+// FUNGSI: mengganti form lama jadi form login email/WA dan form daftar lengkap
+// ALASAN: form lama cuma punya WA dan sandi, tidak ada email dan username,
+//         padahal PR 1 mewajibkan keduanya
+document.getElementById('auth').innerHTML = `
+<h3>Masuk</h3>
+<input id="login-id" placeholder="Email atau No WhatsApp">
+<input id="login-sandi" type="password" placeholder="Kata sandi">
+<button onclick="masukBaru()">Masuk</button>
+<button class="abu" onclick="lupaSandi()">Lupa Kata Sandi</button>
+<hr style="border-color:#2a4a8a;margin:16px 0">
+<h3>Daftar Akun Baru</h3>
+<input id="d-nama" placeholder="Nama">
+<input id="d-username" placeholder="Username AZH, contoh: budi123">
+<input id="d-email" type="email" placeholder="Email aktif">
+<input id="d-wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789">
+<input id="d-sandi" type="password" placeholder="Kata sandi, minimal 6 karakter">
+<input id="d-ref" placeholder="Kode referral (boleh kosong)">
+<button onclick="daftarBaru()">Daftar</button>
+<p id="pesan" class="kecil"></p>`;
+
+// FUNGSI: mengubah no WA jadi format 62xxxxxxxxxx
+// ALASAN: 0812, 62812, dan +62 812 harus dianggap nomor yang sama
+function rapikanWA(v){
+  let w = String(v||'').replace(/\D/g,'');
+  if(w.startsWith('0')) w = '62' + w.slice(1);
+  if(w && !w.startsWith('62')) w = '62' + w;
+  return w;
+}
+
+// FUNGSI: mendaftarkan akun baru pakai email asli
+// ALASAN: email palsu wa@azh.local tidak bisa menerima link verifikasi
+async function daftarBaru(){
+  let nama = el('d-nama').value.trim();
+  let username = el('d-username').value.trim().toLowerCase();
+  let email = el('d-email').value.trim().toLowerCase();
+  let wa = rapikanWA(el('d-wa').value);
+  let sandi = el('d-sandi').value;
+  if(!nama) return el('pesan').textContent = 'Nama belum diisi';
+  if(!/^[a-z0-9_.]{3,20}$/.test(username))
+    return el('pesan').textContent = 'Username 3-20 karakter, huruf kecil, angka, titik, atau garis bawah';
+  if(!email.includes('@')) return el('pesan').textContent = 'Email belum benar';
+  if(wa.length < 10) return el('pesan').textContent = 'No WA belum benar';
+  if(sandi.length < 6) return el('pesan').textContent = 'Kata sandi minimal 6 karakter';
+
+  // FUNGSI: mengecek username dan WA masih kosong sebelum daftar
+  // ALASAN: user langsung tahu yang bentrok apa, bukan error mentah database
+  let {data:cek, error:eCek} = await sb.rpc('cek_username_wa_kosong',
+    {p_username:username, p_wa:wa});
+  if(eCek) return el('pesan').textContent = 'Gagal mengecek: ' + eCek.message;
+  if(cek === 'username_dipakai') return el('pesan').textContent = 'Username sudah dipakai, ganti yang lain';
+  if(cek === 'wa_dipakai') return el('pesan').textContent = 'No WA sudah terdaftar, silakan Masuk';
+
+  // FUNGSI: membuat akun dan mengirim email verifikasi
+  // ALASAN: nama, username, wa, ref dikirim sebagai metadata,
+  //         pemicu database langkah 6 yang membuat profilnya
+  let {error} = await sb.auth.signUp({
+    email, password:sandi,
+    options:{
+      emailRedirectTo:'https://azh-platform.vercel.app',
+      data:{nama, username, wa, ref:el('d-ref').value.trim()}
+    }
+  });
+  if(error) return el('pesan').textContent = 'Gagal daftar: ' + error.message;
+  el('pesan').textContent = 'Berhasil daftar. Cek email kamu, klik link verifikasinya, lalu Masuk di sini.';
+}
+
+// FUNGSI: login pakai email atau no WA + kata sandi
+// ALASAN: ini versi 3 yang dikunci, pintunya 2, kuncinya tetap email terverifikasi
+async function masukBaru(){
+  let id = el('login-id').value.trim().toLowerCase();
+  let sandi = el('login-sandi').value;
+  if(!id || !sandi) return el('pesan').textContent = 'Isi email/No WA dan kata sandi dulu';
+  let email = id;
+  if(!id.includes('@')){
+    // FUNGSI: menerjemahkan no WA jadi email pemiliknya
+    // ALASAN: Supabase hanya menerima login pakai email
+    let {data, error} = await sb.rpc('cari_email_dari_wa', {p_wa:rapikanWA(id)});
+    if(error) return el('pesan').textContent = 'Gagal mengecek No WA: ' + error.message;
+    // FUNGSI: akun lama yang emailnya masih wa@azh.local tetap bisa masuk
+    // ALASAN: user lama dan admin tidak boleh terkunci gara-gara PR 1
+    email = data || (rapikanWA(id) + '@azh.local');
+  }
+  let {error} = await sb.auth.signInWithPassword({email, password:sandi});
+  if(error){
+    if(error.message.toLowerCase().includes('not confirmed'))
+      return el('pesan').textContent = 'Email belum diverifikasi. Cek kotak masuk email kamu.';
+    return el('pesan').textContent = 'Gagal masuk: email/No WA atau kata sandi salah';
+  }
+  cekSesi();
+}
+
+// FUNGSI: mengirim link reset kata sandi ke email
+// ALASAN: lupa sandi diselesaikan sendiri oleh user, admin tidak repot satu-satu
+async function lupaSandi(){
+  let id = el('login-id').value.trim().toLowerCase();
+  if(!id.includes('@'))
+    return el('pesan').textContent = 'Isi kolom atas pakai email kamu dulu, lalu pencet Lupa Kata Sandi lagi';
+  let {error} = await sb.auth.resetPasswordForEmail(id,
+    {redirectTo:'https://azh-platform.vercel.app'});
+  if(error) return el('pesan').textContent = 'Gagal mengirim: ' + error.message;
+  el('pesan').textContent = 'Link reset terkirim ke email kamu. Cek kotak masuk atau spam.';
+}
+
+// FUNGSI: menangkap user yang datang dari link reset password
+// ALASAN: tanpa ini user klik link email tapi tidak ada tempat ganti sandi baru
+if(location.hash.includes('type=recovery')){
+  setTimeout(async () => {
+    let baru = prompt('Masukkan kata sandi baru, minimal 6 karakter:');
+    if(!baru || baru.length < 6) return alert('Kata sandi baru belum benar');
+    let {error} = await sb.auth.updateUser({password:baru});
+    if(error) return alert('Gagal ganti sandi: ' + error.message);
+    alert('Kata sandi berhasil diganti. Silakan Masuk.');
+    history.replaceState(null,'',location.pathname);
+  }, 800);
+}
 </script></body></html>
