@@ -344,6 +344,7 @@ document.getElementById('auth').innerHTML = `
 <input id="login-sandi" type="password" placeholder="Kata sandi">
 <button onclick="masukBaru()">Masuk</button>
 <button class="abu" onclick="lupaSandi()">Lupa Kata Sandi</button>
+<p id="pesan" class="kecil"></p>
 <hr style="border-color:#2a4a8a;margin:16px 0">
 <h3>Daftar Akun Baru</h3>
 <input id="d-nama" placeholder="Nama">
@@ -353,7 +354,7 @@ document.getElementById('auth').innerHTML = `
 <input id="d-sandi" type="password" placeholder="Kata sandi, minimal 6 karakter">
 <input id="d-ref" placeholder="Kode referral (boleh kosong)">
 <button onclick="daftarBaru()">Daftar</button>
-<p id="pesan" class="kecil"></p>`;
+';
 
 // FUNGSI: mengubah no WA jadi format 62xxxxxxxxxx
 // ALASAN: 0812, 62812, dan +62 812 harus dianggap nomor yang sama
