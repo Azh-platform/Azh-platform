@@ -39,21 +39,43 @@ a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:fle
 </div>
 <p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
 <script>
-let notif=JSON.parse(localStorage.getItem('azh_notif')||'null')||[
- {judul:'Selamat datang di AZH 🎉',isi:'Kerjakan tugas pertamamu dan dapatkan bayaran.',baca:false},
- {judul:'Tugas baru tersedia',isi:'Ada tugas nonton, like, dan follow yang bisa dikerjakan.',baca:false},
- {judul:'Info deposit & penarikan',isi:'Status deposit dan penarikanmu akan muncul di sini.',baca:false}
-];
+let notif=[];
+let bacaNotif=JSON.parse(localStorage.getItem('azh_notif_baca')||'[]');
 function simpanNotif(){localStorage.setItem('azh_notif',JSON.stringify(notif));gambarNotif()}
-function gambarNotif(){
+async function gambarNotif(){
+ if(typeof saya==='undefined'||!saya){
+  notif=[{id:'welcome',judul:'Selamat datang di AZH 🎉',isi:'Masuk dulu, status deposit dan penarikanmu muncul di sini.',baca:bacaNotif.includes('welcome'),t:Date.now()}];
+ }else{
+  let[{data:dep},{data:wd},{data:led}]=await Promise.all([
+   sb.from('deposits').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10),
+   sb.from('withdrawals').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10),
+   sb.from('wallet_ledger').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10)
+  ]);
+  let tgl=x=>new Date(x).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  notif=[
+   ...(dep||[]).map(d=>({id:'dep'+d.id+d.status,judul:'💰 Deposit '+rp(d.jumlah),isi:'Status: '+d.status+' • '+tgl(d.created_at),t:+new Date(d.created_at)})),
+   ...(wd||[]).map(w=>({id:'wd'+w.id+w.status,judul:'👛 Penarikan '+rp(w.jumlah),isi:'Status: '+w.status+' • '+tgl(w.created_at),t:+new Date(w.created_at)})),
+   ...(led||[]).map(l=>({id:'led'+l.id,judul:'⭐ '+(l.jenis||'Saldo'),isi:rp(l.jumlah)+(l.keterangan?' • '+l.keterangan:'')+' • '+tgl(l.created_at),t:+new Date(l.created_at)}))
+  ].sort((a,b)=>b.t-a.t).slice(0,20);
+  notif.forEach(n=>n.baca=bacaNotif.includes(n.id));
+  if(!notif.length)notif=[{id:'kosong',judul:'Belum ada aktivitas',isi:'Deposit, penarikan, dan bayaran tugasmu akan muncul di sini.',baca:true,t:Date.now()}];
+ }
  let belum=notif.filter(n=>!n.baca).length;
  badgeNotif.textContent=belum;
  badgeNotif.style.display=belum?'flex':'none';
  isiNotif.innerHTML=notif.map(n=>'<div style="padding:10px;border-bottom:1px solid #2a4a8a;opacity:'+(n.baca?'.55':'1')+'"><b>'+(n.baca?'':'🔴 ')+n.judul+'</b><br><span class="kecil">'+n.isi+'</span></div>').join('');
-}
-function bukaNotif(){panelNotif.style.display=panelNotif.style.display==='none'?'block':'none';gambarNotif()}
-function tandaiDibaca(){notif.forEach(n=>n.baca=true);simpanNotif()}
-gambarNotif();
+                         }
+async function bukaNotif(){
+ let buka=panelNotif.style.display==='none';
+ panelNotif.style.display=buka?'block':'none';
+ if(buka){
+  await gambarNotif();
+  bacaNotif=[...new Set([...bacaNotif,...notif.map(n=>n.id)])];
+  localStorage.setItem('azh_notif_baca',JSON.stringify(bacaNotif));
+  badgeNotif.style.display='none';
+ }
+   }
+function tandaiDibaca(){bacaNotif=[...new Set([...bacaNotif,...notif.map(n=>n.id)])];localStorage.setItem('azh_notif_baca',JSON.stringify(bacaNotif));gambarNotif();}
 </script>
 <div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
 <div id="app" class="sembunyi"><div class="card" style="position:relative;overflow:hidden"><span class="pill">⭐ Saldo Viewer</span><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><p class="kecil" style="max-width:55%">Saldo dapat ditarik ke e-wallet / bank</p><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen"><button style="width:auto;float:right;padding:12px 22px" onclick="halaman('dompet')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div><button class="abu" onclick="keluar()">Keluar</button></div></><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
@@ -69,8 +91,7 @@ async function masuk(){let{email}=emailWA();let{error}=await sb.auth.signInWithP
 async function keluar(){await sb.auth.signOut();location.reload();}
 async function cekSesi(){let{data}=await sb.auth.getSession();if(!data.session)return;saya=data.session.user;let{data:p,error}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(error)return el('pesan').textContent='Profil belum ada: '+error.message;profil=p;el('auth').classList.add('sembunyi');el('app').classList.remove('sembunyi');if(p.role==='admin')el('btnAdmin').classList.remove('sembunyi');gambarProfil();halaman('tugas');}
 function gambarProfil(){el('halo').textContent='Halo, '+profil.nama;el('saldo').textContent=rp(profil.saldo);}
-async function segarkan(){let{data}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(data){profil=data;gambarProfil();}}
-cekSesi();
+async function segarkan(){let{data}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(data){profil=data;gambarProfil();}gambarNotif();}
 async function halaman(h){if(h==='tugas')return halTugas();if(h==='order')return halOrder();if(h==='dompet')return halDompet();if(h==='saya')return halSaya();if(h==='admin')return halAdmin();}
 async function halTugas(){el('isi').innerHTML='<div class="card">Memuat tugas...</div>';let{data,error}=await sb.from('orders').select('*,task_types(nama)').eq('status','aktif').neq('pemilik',saya.id);if(error)return el('isi').innerHTML='<div class="card">'+error.message+'</div>';let list=(data||[]).filter(o=>o.slot_selesai<o.jumlah_slot);let head=profil.username_tiktok?'':'<div class="card"><b>Isi username TikTok dulu</b><input id="un" placeholder="@username"><button onclick="simpanUn()">Simpan</button></div>';if(!list.length)return el('isi').innerHTML=head+'<div class="card">Belum ada tugas tersedia. Cek lagi nanti ya.</div>';el('isi').innerHTML=head+list.map(o=>`<div class="card"><span class="badge">${o.task_types?.nama||'Tugas'}</span> <b>${rp(o.bayaran_viewer)}</b><p class="kecil">Sisa kuota: ${o.jumlah_slot-o.slot_selesai}<br>${o.instruksi||''}</p><a href="${o.link_target}" target="_blank" style="color:#4ade80">Buka link tugas</a><input type="file" accept="image/*" id="f-${o.id}"><button onclick="kirimBukti('${o.id}')">Kirim Bukti Screenshot</button></div>`).join('');}
 async function simpanUn(){let{error}=await sb.rpc('simpan_username',{p_username:el('un').value});if(error)return alert(error.message);await segarkan();halTugas();}
@@ -84,7 +105,7 @@ async function putusBukti(id,terima){let alasan=terima?null:prompt('Alasan menol
 async function halDompet(){let{data:led}=await sb.from('wallet_ledger').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(30);let{data:wd}=await sb.from('withdrawals').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10);let{data:dep}=await sb.from('deposits').select('*').eq('user_id',saya.id).order('created_at',{ascending:false}).limit(10);let berhasil=(wd||[]).filter(w=>w.status==='berhasil').length;let minWD=Math.min(50000,10000+Math.max(0,berhasil-2)*10000);let kurangWD=minWD-profil.saldo;
 el('isi').innerHTML=`<div class="card"><h3>Deposit Saldo</h3><p class="kecil">Minimal deposit Rp10.000. Layanan admin 08.00-21.00 WIB.</p><img src="https://albmdfvgvresrscvakga.supabase.co/storage/v1/object/public/qris/Qris%20azh_1.png" style="width:100%;max-width:320px;display:block;margin:8px auto;border-radius:12px"><button onclick="unduhQris()">Unduh QRIS</button><p class="kecil">1. Isi nominal di bawah, pencet Minta Deposit.<br>2. Scan QRIS di atas, transfer sesuai nominal.<br>3. Kirim bukti transfer ke WhatsApp admin.</p><input id="d-nominal" type="number" placeholder="Nominal, contoh 50000"><select id="d-metode"><option>QRIS</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>Transfer Bank</option></select><button onclick="mintaDeposit()">Minta Deposit</button><a href="https://wa.me/628568633269?text=Halo%20admin%2C%20saya%20mau%20kirim%20bukti%20deposit" target="_blank"><button class="kuning">Kirim Bukti via WhatsApp</button></a>${(dep||[]).map(d=>`<p class="kecil">Deposit ${rp(d.jumlah)} • ${d.status}</p>`).join('')}</div><div class="card"><h3>Tarik Saldo</h3><p class="kecil">WD ke-${berhasil+1} • minimal penarikan ${rp(minWD)}</p>${kurangWD>0?`<p class="kecil">Saldo belum cukup, kurang ${rp(kurangWD)} lagi.</p>`:''}<input id="w-nominal" type="number" placeholder="Nominal penarikan"><select id="w-jenis"><option>DANA</option><option>OVO</option><option>GoPay</option><option>Bank</option></select><input id="w-nomor" placeholder="Nomor tujuan" value="${profil.penarikan_nomor||''}"><input id="w-nama" placeholder="Nama pemilik" value="${profil.penarikan_nama||''}"><button onclick="mintaWD()" ${kurangWD>0?'disabled style="opacity:.5"':''}>Ajukan Penarikan</button>${(wd||[]).map(w=>`<p class="kecil">WD ${rp(w.jumlah)} • ${w.status}</p>`).join('')}</div><div class="card"><h3>Riwayat Saldo</h3>${(led||[]).map(l=>`<p>${rp(l.jumlah)} • ${l.jenis}<br><span class="kecil">${l.keterangan||''}</span></p>`).join('')||'Belum ada riwayat'}</div>`;}
 async function unduhQris(){let r=await fetch('https://albmdfvgvresrscvakga.supabase.co/storage/v1/object/public/qris/Qris%20azh_1.png');let b=await r.blob();let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QRIS-AZH.png';a.click();}
-async function mintaDeposit(){let{error}=await sb.rpc('ajukan_deposit',{p_jumlah:+el('d-nominal').value,p_metode:el('d-metode').value,p_bukti:''});if(error)return alert(error.message);alert('Permintaan deposit tercatat, hubungi admin untuk transfer');halDompet();}w
+async function mintaDeposit(){let{error}=await sb.rpc('ajukan_deposit',{p_jumlah:+el('d-nominal').value,p_metode:el('d-metode').value,p_bukti:''});if(error)return alert(error.message);alert('Permintaan deposit tercatat, hubungi admin untuk transfer');halDompet();}
 async function mintaWD(){let{error:e1}=await sb.rpc('simpan_penarikan',{p_jenis:el('w-jenis').value,p_nomor:el('w-nomor').value,p_nama:el('w-nama').value});if(e1)return alert(e1.message);let{error}=await sb.rpc('ajukan_wd',{p_jumlah:+el('w-nominal').value});if(error)return alert(error.message);alert('Penarikan diajukan');segarkan();halDompet();}
 async function halSaya(){let{data}=await sb.from('submissions').select('*').eq('viewer',saya.id).order('created_at',{ascending:false}).limit(30);el('isi').innerHTML=`<div class="card"><h3>Akun Saya</h3><p class="kecil">WA: ${profil.wa||'-'}<br>Username TikTok: ${profil.username_tiktok||'belum diisi'}</p><input id="un2" placeholder="@username TikTok" value="${profil.username_tiktok||''}"><button onclick="simpanUn2()">Simpan Username</button></div><div class="card"><h3>Tugas Saya</h3>${(data||[]).map(s=>`<p>${s.status} ${s.alasan_tolak?'• '+s.alasan_tolak:''}${s.status==='ditolak'?`<button class="kuning" onclick="banding('${s.id}')">Ajukan Banding</button>`:''}</p>`).join('')||'Belum mengerjakan tugas'}</div>`;}
 async function simpanUn2(){let{error}=await sb.rpc('simpan_username',{p_username:el('un2').value});if(error)return alert(error.message);await segarkan();halSaya();}
