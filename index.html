@@ -88,6 +88,12 @@ function tandaiDibaca(){bacaNotif=[...new Set([...bacaNotif,...notif.map(n=>n.id
 <button onclick="halaman('saya')"><span class="ikon">👤</span><span class="label">Saya</span></button>
 <button id="btnAdmin" class="sembunyi" onclick="halaman('admin')"><span class="ikon">🛠</span><span class="label">Admin</span></button>
 </div>
+  <div class="card">
+  <p id="halo" class="kecil">Halo</p>
+  <div id="saldo" class="saldo">Rp0</div>
+  <button class="abu" onclick="keluar()">Keluar</button>
+</div>
+<div id="isi"></div>
 <script>
 const sb=supabase.createClient('https://albmdfvgvresrscvakga.supabase.co','sb_publishable_UqpNWDoSDbBrfowgYVCzag_C7v3ti_L');
 let saya=null,profil=null;
@@ -511,4 +517,6 @@ sb.auth.onAuthStateChange(async(ev)=>{if(ev!=='PASSWORD_RECOVERY')return;
     history.replaceState(null,'',location.pathname);
   }, 800);
 });
+</script><script>
+cekSesi();
 </script></body></html>
