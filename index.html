@@ -24,7 +24,37 @@ a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:fle
 .nav{background:rgba(3,7,20,.97) !important;align-items:flex-end}
 .nav button{background:none !important;color:#cfe0ff !important;font-size:12px}
 .nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}</style></head><body><div class="wrap">
-<div class="atas"><img class="ikonbulat" src="lonceng.jpg"><img src="logo.jpg" style="width:215px;border-radius:18px;mix-blend-mode:screen"><img class="ikonbulat" src="profil.jpg" onerror="this.src='logo.jpg'"></div><p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
+<div class="atas">
+  <div style="position:relative" onclick="bukaNotif()">
+    <img class="ikonbulat" src="lonceng.jpg">
+    <span id="badgeNotif" style="position:absolute;top:-4px;right:-4px;background:red;color:#fff;border-radius:50%;min-width:20px;height:20px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">3</span>
+  </div>
+  <img src="logo.jpg" style="width:215px;border-radius:18px;mix-blend-mode:screen">
+  <div class="ikonbulat" style="visibility:hidden"></div>
+</div>
+<div id="panelNotif" style="display:none;background:#0a2a6b;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:10px 0;text-align:left">
+  <h3 style="margin:0 0 10px">🔔 Notifikasi</h3>
+  <div id="isiNotif"></div>
+  <button onclick="tandaiDibaca()" style="width:100%;padding:12px;border:0;border-radius:12px;background:#FF8C00;color:#fff;font-weight:800;margin-top:10px">Tandai semua sudah dibaca</button>
+</div>
+<p style="text-align:center" class="kecil">Kerjakan tugas, dapat bayaran. Pasang order, dapat penonton.</p>
+<script>
+let notif=JSON.parse(localStorage.getItem('azh_notif')||'null')||[
+ {judul:'Selamat datang di AZH 🎉',isi:'Kerjakan tugas pertamamu dan dapatkan bayaran.',baca:false},
+ {judul:'Tugas baru tersedia',isi:'Ada tugas nonton, like, dan follow yang bisa dikerjakan.',baca:false},
+ {judul:'Info deposit & penarikan',isi:'Status deposit dan penarikanmu akan muncul di sini.',baca:false}
+];
+function simpanNotif(){localStorage.setItem('azh_notif',JSON.stringify(notif));gambarNotif()}
+function gambarNotif(){
+ let belum=notif.filter(n=>!n.baca).length;
+ badgeNotif.textContent=belum;
+ badgeNotif.style.display=belum?'flex':'none';
+ isiNotif.innerHTML=notif.map(n=>'<div style="padding:10px;border-bottom:1px solid #2a4a8a;opacity:'+(n.baca?'.55':'1')+'"><b>'+(n.baca?'':'🔴 ')+n.judul+'</b><br><span class="kecil">'+n.isi+'</span></div>').join('');
+}
+function bukaNotif(){panelNotif.style.display=panelNotif.style.display==='none'?'block':'none';gambarNotif()}
+function tandaiDibaca(){notif.forEach(n=>n.baca=true);simpanNotif()}
+gambarNotif();
+</script>
 <div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
 <div id="app" class="sembunyi"><div class="card" style="position:relative;overflow:hidden"><span class="pill">⭐ Saldo Viewer</span><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><p class="kecil" style="max-width:55%">Saldo dapat ditarik ke e-wallet / bank</p><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen"><button style="width:auto;float:right;padding:12px 22px" onclick="halaman('dompet')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div><button class="abu" onclick="keluar()">Keluar</button></div></><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
 </div>
@@ -320,9 +350,9 @@ window.alert=function(pesan){
 </script><script>
 let wa=document.createElement('a');
 wa.href='https://wa.me/628568633269?text='+encodeURIComponent('Halo Admin AZH, saya mau konfirmasi deposit.');
-wa.textContent='💬 Chat Admin';
-wa.style.cssText='position:fixed;right:14px;bottom:86px;z-index:999;background:#25D366;color:#fff;font-weight:700;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);font-size:14px';
-document.body.appendChild(wa);
+wa.innerHTML='<img src="wa.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block">';
+wa.title='Chat Admin';
+wa.style.cssText='position:fixed;right:14px;bottom:92px;z-index:999;width:64px;height:64px;border-radius:50%;overflow:hidden;box-shadow:0 0 18px rgba(255,140,0,.8);display:block';document.body.appendChild(wa);
 </script><script>
 let st18=document.createElement('style');
 st18.textContent=`
