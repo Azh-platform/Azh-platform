@@ -23,7 +23,11 @@ a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:fle
 .kakikartu{display:flex;justify-content:space-between;border-top:1px solid #2a4a8a;margin-top:12px;padding-top:10px;font-size:12px;color:#cfe0ff;text-align:center}
 .nav{background:rgba(3,7,20,.97) !important;align-items:flex-end}
 .nav button{background:none !important;color:#cfe0ff !important;font-size:12px}
-.nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}</style></head><body><div class="wrap">
+.nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}.nav{display:flex}
+.nav button{flex:1;width:auto;margin:0;padding:8px 0;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nav button.sembunyi{display:none}
+.nav .ikon{font-size:20px;line-height:1;height:22px;display:flex;align-items:center}
+.nav .label{font-size:11px;line-height:1}</style></head><body><div class="wrap">
 <div class="atas">
   <div style="position:relative" onclick="bukaNotif()">
     <img class="ikonbulat" src="lonceng.jpg">
@@ -77,7 +81,12 @@ async function bukaNotif(){
 function tandaiDibaca(){bacaNotif=[...new Set([...bacaNotif,...notif.map(n=>n.id)])];localStorage.setItem('azh_notif_baca',JSON.stringify(bacaNotif));gambarNotif();}
 </script>
 <div id="auth" class="card"><h3>Masuk / Daftar</h3><input id="wa" inputmode="numeric" placeholder="No WhatsApp, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><input id="nama" placeholder="Nama (khusus daftar)"><input id="ref" placeholder="Kode referral (boleh kosong)"><button onclick="masuk()">Masuk</button><button class="abu" onclick="daftar()">Daftar Akun Baru</button><p id="pesan" class="kecil"></p></div>
-<div id="app" class="sembunyi"><div class="card" style="position:relative;overflow:hidden"><span class="pill">⭐ Saldo Viewer</span><div class="kecil" id="halo"></div><div class="saldo" id="saldo">Rp0</div><p class="kecil" style="max-width:55%">Saldo dapat ditarik ke e-wallet / bank</p><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen"><button style="width:auto;float:right;padding:12px 22px" onclick="halaman('dompet')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div><button class="abu" onclick="keluar()">Keluar</button></div></><div id="isi"></div><div class="nav"><button onclick="halaman('tugas')">🎯 Tugas</button><button onclick="halaman('order')">📢 Order</button><button onclick="halaman('dompet')">👛 Dompet</button><button onclick="halaman('saya')">👤 Saya</button><button id="btnAdmin" class="sembunyi" onclick="halaman('admin')">🛠 Admin</button></div></div>
+<div id="app" class="sembunyi"><div class="nav">
+<button onclick="halaman('tugas')"><span class="ikon">🎯</span><span class="label">Tugas</span></button>
+<button onclick="halaman('order')"><span class="ikon">📢</span><span class="label">Order</span></button>
+<button onclick="halaman('dompet')"><span class="ikon">👛</span><span class="label">Dompet</span></button>
+<button onclick="halaman('saya')"><span class="ikon">👤</span><span class="label">Saya</span></button>
+<button id="btnAdmin" class="sembunyi" onclick="halaman('admin')"><span class="ikon">🛠</span><span class="label">Admin</span></button>
 </div>
 <script>
 const sb=supabase.createClient('https://albmdfvgvresrscvakga.supabase.co','sb_publishable_UqpNWDoSDbBrfowgYVCzag_C7v3ti_L');
