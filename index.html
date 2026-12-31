@@ -32,8 +32,7 @@ a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:fle
   <img src="logo.jpg" style="width:215px;border-radius:18px;mix-blend-mode:screen">
   <div class="ikonbulat" style="visibility:hidden"></div>
 </div>
-<div id="panelNotif" style="display:none;background:#0a2a6b;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:10px 0;text-align:left">
-  <h3 style="margin:0 0 10px">🔔 Notifikasi</h3>
+<div id="panelNotif" onclick="event.stopPropagation()" style="display:none;background:#0a2a6b;border:2px solid #FFD700;border-radius:16px;padding:14px;margin:10px 0;text-align:left">  <h3 style="margin:0 0 10px">🔔 Notifikasi</h3>
   <div id="isiNotif"></div>
   <button onclick="tandaiDibaca()" style="width:100%;padding:12px;border:0;border-radius:12px;background:#FF8C00;color:#fff;font-weight:800;margin-top:10px">Tandai semua sudah dibaca</button>
 </div>
