@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZH - Tugas Berbayar</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{box-sizing:border-box;font-family:system-ui}
 body{margin:0;color:#fff;background:#050914 url('latar.jpg') center/cover fixed}
-body::before{content:'';position:fixed;inset:0;background:rgba(3,7,20,.78);z-index:-1}
+body::before{content:'';;inset:0;background:rgba(3,7,20,.78);z-index:-1}
 .wrap{max-width:520px;margin:auto;padding:16px 16px 90px}
 .card{background:linear-gradient(150deg,rgba(10,42,107,.92),rgba(5,9,20,.95));border:1.5px solid #FFD700;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #2a4a8a;background:#0d1730;color:#fff;font-size:16px}
@@ -12,7 +12,7 @@ h1{text-align:center;color:#FFD700;font-size:40px;letter-spacing:3px;margin:10px
 h3{color:#FFD700;margin-top:2px}
 .saldo{font-size:34px;font-weight:800;color:#FFD700}
 .kecil{font-size:13px;color:#9db8ff}
-.nav{display:flex;gap:6px;position:fixed;left:0;right:0;bottom:0;background:rgba(5,9,20,.96);border-top:1.5px solid #FFD700;padding:8px}
+.nav{display:flex;gap:6px;position:fixed;z-index:998;left:0;right:0;bottom:0;background:rgba(5,9,20,.96);border-top:1.5px solid #FFD700;padding:8px}
 .nav button{font-size:12px;padding:10px 2px;margin:0}
 .sembunyi{display:none}
 .badge{background:#FFD700;color:#111;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}
@@ -21,9 +21,9 @@ a{color:#7db4ff}.atas{display:flex;justify-content:space-between;align-items:fle
 .pill{display:inline-block;border:1px solid #2a4a8a;border-radius:99px;padding:5px 14px;font-weight:700}
 .saldo{color:#fff !important;font-size:42px}
 .kakikartu{display:flex;justify-content:space-between;border-top:1px solid #2a4a8a;margin-top:12px;padding-top:10px;font-size:12px;color:#cfe0ff;text-align:center}
-.nav{background:rgba(3,7,20,.97) !important;align-items:flex-end}
+background:rgba(3,7,20,.97) !important;align-items:flex-end}
 .nav button{background:none !important;color:#cfe0ff !important;font-size:12px}
-.nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}.nav{display:flex}
+.nav .bintang{width:64px;height:64px;border-radius:50%;background:#0a2a6b !important;border:3px solid #FFD700 !important;color:#FFD700 !important;font-size:30px;margin-top:-26px;flex:none}display:flex}
 .nav button{flex:1;width:auto;margin:0;padding:8px 0;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .nav button.sembunyi{display:none}
 .nav .ikon{font-size:20px;line-height:1;height:22px;display:flex;align-items:center}
@@ -104,7 +104,7 @@ function emailWA(){let w=el('wa').value.replace(/\D/g,'');if(w.startsWith('0'))w
 async function daftar(){let{wa,email}=emailWA();if(wa.length<10)return el('pesan').textContent='No WA belum benar';let{error}=await sb.auth.signUp({email,password:el('sandi').value,options:{data:{nama:el('nama').value||'Pengguna',wa:wa,ref:el('ref').value.trim().toUpperCase()}}});el('pesan').textContent=error?error.message:'Daftar berhasil, sekarang pencet Masuk';}
 async function masuk(){let{email}=emailWA();let{error}=await sb.auth.signInWithPassword({email,password:el('sandi').value});if(error)return el('pesan').textContent='Gagal masuk: '+error.message;cekSesi();}
 async function keluar(){await sb.auth.signOut();location.reload();}
-async function cekSesi(){let{data}=await sb.auth.getSession();if(!data.session)return;saya=data.session.user;let{data:p,error}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(error)return el('pesan').textContent='Profil belum ada: '+error.message;profil=p;el('auth').classList.add('sembunyi');el('app').classList.remove('sembunyi');if(p.role==='admin')el('btnAdmin').classList.remove('sembunyi');gambarProfil();halaman('beranda');}
+async function cekSesi(){let{data}=await sb.auth.getSession();if(!data.session)return;saya=data.session.user;let{data:p,error}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(error)return el('pesan').textContent='Profil belum ada: '+error.message;profil=p;el('auth').classList.add('sembunyi');el('app').classList.remove('sembunyi');if(p.role==='admin')el('btnAdmin').classList.remove('sembunyi');gambarProfil();halaman('');}
 function gambarProfil(){el('halo').textContent='Halo, '+profil.nama;el('saldo').textContent=rp(profil.saldo);}
 async function segarkan(){let{data}=await sb.from('profiles').select('*').eq('id',saya.id).single();if(data){profil=data;gambarProfil();}gambarNotif();}
 async function halaman(h){if(h==='beranda')return halBeranda();if(h==='tugas')return halTugas();if(h==='order')return halOrder();if(h==='dompet')return halDompet();if(h==='saya')return halSaya();if(h==='admin')return halAdmin();}
@@ -137,7 +137,7 @@ let kartu=document.getElementById('saldo').parentElement;
 kartu.style.position='relative';kartu.style.overflow='hidden';
 kartu.insertAdjacentHTML('afterbegin','<span class="pill">⭐ Saldo Viewer</span><img src="koin.jpg" style="position:absolute;right:10px;top:44px;width:118px;border-radius:16px;mix-blend-mode:screen">');
 kartu.insertAdjacentHTML('beforeend','<button style="width:auto;float:right;padding:12px 22px" onclick="halaman(\'dompet\')">Tarik Saldo 👛</button><div style="clear:both"></div><div class="kakikartu"><span>👛 Min. Tarik<br><b>Rp10.000</b></span><span>🕐 Proses<br><b>1 x 24 Jam</b></span><span>🛡 Aman &<br><b>Terpercaya</b></span></div>');
-document.querySelector('.nav').innerHTML='<button onclick="halaman(\'tugas\')">🏠<br>Beranda</button><button onclick="halaman(\'tugas\')">📋<br>Tugas</button><button class="bintang" onclick="halaman(\'order\')">★</button><button onclick="halaman(\'dompet\')">👛<br>Dompet</button><button onclick="halaman(\'saya\')">👤<br>Profil</button><button id="btnAdmin" class="sembunyi" onclick="halaman(\'admin\')">🛠<br>Admin</button>';
+document.querySelector('.nav').innerHTML='<button onclick="halaman(\'beranda\')">🏠<br>Beranda</button><button onclick="halaman(\'tugas\')">📋<br>Tugas</button><button class="bintang" onclick="halaman(\'order\')">★</button><button onclick="halaman(\'dompet\')">👛<br>Dompet</button><button onclick="halaman(\'saya\')">👤<br>Profil</button><button id="btnAdmin" class="sembunyi" onclick="halaman(\'admin\')">🛠<br>Admin</button>';
 </script><script>
 let pills=document.querySelectorAll('.pill');
 for(let i=1;i<pills.length;i++)pills[i].remove();
@@ -320,7 +320,7 @@ linear-gradient(180deg,#04122e 0%,#020617 55%,#01040f 100%) !important;
 background-attachment:fixed !important;
 }
 body::before{
-content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+content:'';;inset:0;z-index:-1;pointer-events:none;
 background-image:
 radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
 radial-gradient(1px 1px at 28% 42%, #cfe0ff, transparent),
@@ -349,7 +349,7 @@ background:rgba(4,18,46,.74) !important;
 backdrop-filter:blur(6px);
 -webkit-backdrop-filter:blur(6px);
 }
-.nav{
+
 background:rgba(2,8,26,.88) !important;
 backdrop-filter:blur(8px);
 -webkit-backdrop-filter:blur(8px);
